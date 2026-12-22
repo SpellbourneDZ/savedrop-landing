@@ -85,12 +85,12 @@ export function renderPage(template, game) {
   const url = origin + path(game)
   return html
     .replace(/<title>.*?<\/title>/, `<title>${game.title} | SaveDrop</title>`)
-    .replace(/<meta name="description" .*?>/, `<meta name="description" content="${game.lead}">`)
+    .replace(/<meta name="description" .*?>/, `<meta name="description" content="${game.description}">`)
     .replace(/<link rel="canonical" .*?>/, `<link rel="canonical" href="${url}">
       <meta property="og:url" content="${url}">
       <meta property="og:type" content="article">
       <meta property="og:title" content="${game.title} | SaveDrop">
-      <meta property="og:description" content="${game.lead}">
+      <meta property="og:description" content="${game.description}">
       <meta property="og:image" content="${origin}${cover(game)}">`)
     .replaceAll('class="brand" href="#top"', 'class="brand" href="/"')
     .replace(/<nav id="navigation"[^>]*>[\s\S]*?<\/nav>/, `<nav id="navigation" aria-label="Разделы инструкции">
