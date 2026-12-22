@@ -1,7 +1,7 @@
 // Flex Carousel by David Haz (React Bits), adapted for SaveDrop.
 // https://reactbits.dev/components/flex-carousel · License: /react-bits-license.txt
 import { useEffect, useRef, useState } from 'react';
-import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'ogl';
+import { Color, Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'ogl';
 import './FlexCarousel.css';
 
 const BEND_PRESETS = {
@@ -94,6 +94,8 @@ uniform float uAlpha;
 uniform float uReady;
 uniform float uShift;
 uniform float uDpr;
+uniform float uHighlight;
+uniform vec3 uAccent;
 uniform vec3 uPlaceholder;
 in vec2 vUv;
 in vec2 vLocal;
@@ -116,6 +118,7 @@ void main() {
   uv.x += uShift * (1.0 - scale.x) * 0.5;
   vec3 image = texture(tMap, uv).rgb;
   vec3 color = mix(uPlaceholder, image, uReady);
+  color = mix(color, uAccent, uHighlight * smoothstep(-3.5, -2.5, sd));
   float alpha = mask * uAlpha;
   fragColor = vec4(color * alpha, alpha);
 }
@@ -337,6 +340,8 @@ const FlexCarousel = ({
         uReady: { value: 0 },
         uShift: { value: 0 },
         uDpr: { value: 1 },
+        uHighlight: { value: 0 },
+        uAccent: { value: new Color(getComputedStyle(container).getPropertyValue('--accent').trim()) },
         uPlaceholder: { value: [0.5, 0.5, 0.5] }
       }
     });
@@ -402,6 +407,7 @@ const FlexCarousel = ({
     let layout = null;
     let resnap = false;
     let hover = '';
+    let highlighted = -1;
     let lift = 1;
     let energy = 0;
     let lastPos = 0;
@@ -414,6 +420,7 @@ const FlexCarousel = ({
       id: -1,
       startX: 0,
       startY: 0,
+      startCard: -1,
       startPos: 0,
       dragging: false,
       touch: false,
@@ -422,6 +429,35 @@ const FlexCarousel = ({
     const introState = { kind: 'none', t: 0, running: false, done: false, readyAt: 0 };
     const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
     let instances = [];
+
+    // Sample the same point as the lens shader, including the curled side cards.
+    const cardAt = (x, y) => {
+      const u = lensUniforms;
+      const dx = x - u.uCenter.value[0], dy = u.uCenter.value[1] - y;
+      const [w, h] = u.uHalf.value;
+      const c = Math.cos(u.uAngle.value), s = Math.sin(u.uAngle.value);
+      const a = (c * dx + s * dy) / w, b = (-s * dx + c * dy) / h;
+      const p = u.uExponent.value;
+      const d = Math.max(1e-5, (Math.abs(a) ** p + Math.abs(b) ** p) ** (1 / p));
+      const gx = Math.sign(a) * (Math.abs(a) / d) ** (p - 1) / w;
+      const gy = Math.sign(b) * (Math.abs(b) / d) ** (p - 1) / h;
+      const len = Math.max(1e-6, Math.hypot(gx, gy));
+      const t = clamp01(((d - 1) / len + u.uInner.value) / (u.uInner.value + u.uOuter.value));
+      if (t > 0) {
+        const nx = (c * gx - s * gy) / len, ny = (s * gx + c * gy) / len;
+        const edge = clamp01((Math.abs(dx) * 2 / width - 0.02) / 0.28);
+        const flow = edge * edge * (3 - 2 * edge) * (u.uCurl.value || Math.sign(dx)) * u.uFlow.value * u.uStrength.value;
+        const swirl = 0.35 * 16 * t * t * (1 - t) ** 2 * flow * nx;
+        x += ny * swirl;
+        y += flow * t ** 3 * (t * (6 * t - 15) + 10) + nx * swirl;
+      }
+      const radius = settingsRef.current.radius;
+      return instances.find(inst => {
+        const rx = Math.max(inst.x0 + radius - x, x - inst.x1 + radius, 0);
+        const ry = Math.max(inst.y0 + radius - y, y - inst.y1 + radius, 0);
+        return rx * rx + ry * ry <= radius * radius;
+      });
+    };
 
     const loadSlot = (item, index) => {
       const texture = new Texture(gl, {
@@ -438,6 +474,7 @@ const FlexCarousel = ({
         loaded: false,
         failed: false,
         ready: 0,
+        highlight: 0,
         color: [0.5, 0.5, 0.5],
         image: [1, 1],
         dispose: () => {}
@@ -837,6 +874,12 @@ const FlexCarousel = ({
 
       for (let i = 0; i < n; i++) {
         const slot = slots[i];
+        const targetHighlight = i === highlighted ? 1 : 0;
+        if (slot.highlight !== targetHighlight) {
+          slot.highlight += (targetHighlight - slot.highlight) * (1 - Math.exp(-22 * dt));
+          if (Math.abs(slot.highlight - targetHighlight) < 0.01) slot.highlight = targetHighlight;
+          animating = true;
+        }
         if (slot.loaded && slot.ready < 1) {
           slot.ready = Math.min(1, slot.ready + dt / 0.45);
           animating = true;
@@ -887,6 +930,7 @@ const FlexCarousel = ({
           cardProgram.uniforms.uSize.value = [draw.cw, draw.ch];
           cardProgram.uniforms.uImage.value = slot.image;
           cardProgram.uniforms.uAlpha.value = draw.alpha;
+          cardProgram.uniforms.uHighlight.value = slot.highlight;
           cardProgram.uniforms.uReady.value = slot.ready;
           cardProgram.uniforms.uShift.value = reducedMotion ? 0 : Math.max(-1, Math.min(1, draw.rel / (width * 0.75)));
           cardProgram.uniforms.uPlaceholder.value = slot.color;
@@ -929,12 +973,20 @@ const FlexCarousel = ({
       }
 
       let nextHover = '';
-      if (pointer.over && !pointer.dragging && introState.done && s.focusOnClick) {
-        const hit = instances.find(
-          inst => pointer.x >= inst.x0 && pointer.x <= inst.x1 && pointer.y >= inst.y0 && pointer.y <= inst.y1
-        );
+      const links = !s.focusOnClick && callbacksRef.current.onSelect;
+      let nextHighlight = links && hasFocus ? current : -1;
+      if (pointer.over && !pointer.dragging && introState.done && (s.focusOnClick || links)) {
+        const hit = cardAt(pointer.x, pointer.y);
         if (focus.target > 0) nextHover = 'close';
+        else if (hit && links) {
+          nextHover = 'link';
+          if (!hasFocus) nextHighlight = hit.index;
+        }
         else if (hit) nextHover = 'open';
+      }
+      if (nextHighlight !== highlighted) {
+        highlighted = nextHighlight;
+        dirty = true;
       }
       if (nextHover !== hover) {
         hover = nextHover;
@@ -966,6 +1018,7 @@ const FlexCarousel = ({
       pointer.touch = e.pointerType === 'touch';
       pointer.startX = x;
       pointer.startY = y;
+      pointer.startCard = cardAt(x, y)?.index ?? -1;
       pointer.x = x;
       pointer.y = y;
       pointer.startPos = pos;
@@ -984,7 +1037,7 @@ const FlexCarousel = ({
       const [x, y] = localPoint(e);
       pointer.x = x;
       pointer.y = y;
-      pointer.over = true;
+      pointer.over = e.pointerType !== 'touch';
       if (pointer.down && e.pointerId === pointer.id) {
         const dx = x - pointer.startX;
         const dy = y - pointer.startY;
@@ -1042,8 +1095,14 @@ const FlexCarousel = ({
       }
       if (closeFocus()) return;
       const [x, y] = localPoint(e);
-      const hit = instances.find(inst => x >= inst.x0 && x <= inst.x1 && y >= inst.y0 && y <= inst.y1);
+      const hit = cardAt(x, y);
       if (!hit) return;
+      if (!s.focusOnClick && callbacksRef.current.onSelect) {
+        if (hit.index === pointer.startCard && Math.hypot(x - pointer.startX, y - pointer.startY) <= (pointer.touch ? 10 : 5)) {
+          callbacksRef.current.onSelect(hit.index, itemsRef.current[hit.index]);
+        }
+        return;
+      }
       if (hit.index === activeIndex && Math.abs(goal - pos) < 2) {
         callbacksRef.current.onSelect?.(hit.index, itemsRef.current[hit.index]);
         if (s.focusOnClick) openFocus(hit.index);
@@ -1124,7 +1183,7 @@ const FlexCarousel = ({
         if (closeFocus()) e.preventDefault();
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        if (closeFocus() || activeIndex < 0) return;
+        if (e.repeat || closeFocus() || activeIndex < 0) return;
         callbacksRef.current.onSelect?.(activeIndex, itemsRef.current[activeIndex]);
         if (s.focusOnClick) openFocus(activeIndex);
       }
@@ -1132,9 +1191,11 @@ const FlexCarousel = ({
 
     const onFocus = () => {
       hasFocus = container.matches(':focus-visible');
+      start();
     };
     const onBlur = () => {
       hasFocus = false;
+      start();
     };
     const onVisibility = () => {
       if (!document.hidden) start();
@@ -1205,7 +1266,7 @@ const FlexCarousel = ({
       style={{ ...style, '--flex-carousel-half': `${Math.min(Math.max(cardHeight, 0.05), 1) * 50}%` }}
       role="region"
       aria-roledescription="Карусель"
-      aria-label="Обложки игр. Листайте стрелками"
+      aria-label="Обложки игр. Листай стрелками, Enter откроет инструкцию в новой вкладке"
       tabIndex={0}
     >
       {captions && current && revealed && (

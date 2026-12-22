@@ -75,7 +75,10 @@ export function renderPage(template, game) {
   const html = template.replace('<!-- game-guides -->', directory(game))
   if (!game) {
     return html.replace('<!-- game-posters -->', games.map(item => `<figure>
-      <img src="${cover(item)}" alt="${item.name}" ${dimensions(item)} loading="lazy">
+      <a class="game-cover" href="${path(item)}" target="_blank" rel="noopener noreferrer"
+        aria-label="Настройки ${item.name} в новой вкладке">
+        <img src="${cover(item)}" alt="${item.name}" ${dimensions(item)} loading="lazy">
+      </a>
       <figcaption>${item.name}</figcaption>
     </figure>`).join('\n'))
   }

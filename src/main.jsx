@@ -170,8 +170,9 @@ if (showcase) {
   createRoot(showcase).render(<Showcase/>)
   createRoot(document.getElementById('explore')).render(<Explore/>)
   const gameRoot = document.getElementById('game-carousel')
-  const games = Array.from(gameRoot.querySelectorAll('figure img'), img => ({
-    src: img.src, title: img.alt, width: img.getAttribute('width'), height: img.getAttribute('height')
+  const games = Array.from(gameRoot.querySelectorAll('.game-cover img'), img => ({
+    href: img.closest('a').href, src: img.src, title: img.alt,
+    width: img.getAttribute('width'), height: img.getAttribute('height')
   }))
   createRoot(gameRoot).render(<GameCarousel items={games}/>)
 

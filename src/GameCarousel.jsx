@@ -65,17 +65,24 @@ function NativeStrip({ items, active, onChange, controls, paused }) {
     onChange(i % count)
   }
 
-  return <div ref={scroller} className="game-strip" tabIndex={0} aria-label="Обложки игр"
+  return <div ref={scroller} className="game-strip" tabIndex={0}
+    aria-label="Обложки игр. Листай стрелками, Enter откроет инструкцию в новой вкладке"
     role="group" onScroll={scroll} onKeyDown={e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        if (!e.repeat) scroller.current.children[index.current].click()
+        return
+      }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       e.preventDefault()
       controls.current.move(e.key === 'ArrowLeft' ? -1 : 1)
     }}>
-    {[...items, ...items, ...items].map(({src, title, width, height}, i) =>
-      <button key={i} type="button" tabIndex={-1} aria-hidden={i < count || i >= 2 * count}
-        onClick={() => controls.current.move(i - index.current)}>
+    {[...items, ...items, ...items].map(({src, title, width, height, href}, i) =>
+      <a key={i} className="game-cover" href={href} target="_blank" rel="noopener noreferrer"
+        draggable="false" tabIndex={-1} aria-hidden={i < count || i >= 2 * count}
+        aria-label={`Настройки ${title} в новой вкладке`} data-current={i % count === active || undefined}>
         <img src={src} width={width} height={height} alt={title} draggable="false" />
-      </button>)}
+      </a>)}
   </div>
 }
 
@@ -158,7 +165,8 @@ export function GameCarousel({ items }) {
           <Arrow direction={1} move={move} />
         </div>
       </> : Carousel && <Carousel {...options} items={items} onUnavailable={fallback}
-        autoplay={options.autoplay && !paused} onChange={setActive} />}
+        autoplay={options.autoplay && !paused} onChange={setActive}
+        onSelect={(_, item) => window.open(item.href, '_blank', 'noopener,noreferrer')} />}
     </div>
   </div>
 }
