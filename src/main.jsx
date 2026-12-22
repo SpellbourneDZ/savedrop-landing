@@ -38,8 +38,29 @@ const steps = [
    text:'Закрой игру и нажми «Вернуть прежние настройки». SaveDrop восстановит файлы, которые заменил при последнем переносе.'}
 ]
 
+function Preview({step}) {
+  const [zoom, setZoom] = useState(false)
+  function toggle(event) {
+    const pane = event.currentTarget.parentElement
+    const box = pane.getBoundingClientRect()
+    const x = event.detail ? (event.clientX - box.left) / box.width : .5
+    const y = event.detail ? (event.clientY - box.top) / box.height : .5
+    setZoom(!zoom)
+    if (!zoom) requestAnimationFrame(() => {
+      pane.scrollLeft = x * pane.scrollWidth - pane.clientWidth / 2
+      pane.scrollTop = y * pane.scrollHeight - pane.clientHeight / 2
+    })
+  }
+  return <div className="large">
+    <button onClick={toggle} aria-pressed={zoom} aria-label="Увеличить снимок">
+      <img alt={step.title} width="1712" height="1328" src={'/assets/'+step.value+'.webp'}/>
+    </button>
+  </div>
+}
+
 function Showcase() {
   const [step, setStep] = useState('save')
+  const [open, setOpen] = useState(false)
   const current = steps.find(item => item.value === step)
   const viewer = useRef(null)
   const move = delta => setStep(steps[(steps.indexOf(current) + delta + steps.length) % steps.length].value)
@@ -49,21 +70,21 @@ function Showcase() {
       <div key={step}><h3>{current.title}</h3><p>{current.text}</p></div>
     </div>
   return <>
-    <button className="frame" onClick={()=>viewer.current.showModal()} aria-haspopup="dialog" aria-label="Увеличить окно программы">
+    <button className="frame" onClick={()=>{setOpen(true); viewer.current.showModal()}} aria-haspopup="dialog" aria-label="Открыть обзор программы">
       {steps.map(item => <img key={item.value} width="1712" height="1328" src={'/assets/'+item.value+'.webp'}
         alt={item.title} aria-hidden={item !== current} className={item===current?'selected':''}/>)}
       <span className="zoom"><Icon name="zoom"/></span>
     </button>
     <div className="guide">{tabs}{caption}</div>
-    <dialog ref={viewer} aria-label="Обзор SaveDrop" onClick={e=>{if(e.target===viewer.current) viewer.current.close()}}
+    <dialog ref={viewer} aria-label="Обзор SaveDrop" onClose={()=>setOpen(false)} onClick={e=>{if(e.target===viewer.current) viewer.current.close()}}
       onKeyDown={e=>{
-        if(e.target.closest('[role="radiogroup"]'))return
+        if(e.target.closest('[role="radiogroup"],.large [aria-pressed=true]'))return
         if(e.key==='ArrowRight')move(1)
         if(e.key==='ArrowLeft')move(-1)
       }}>
       <div className="viewer">
         <button className="dismiss" aria-label="Закрыть" onClick={()=>viewer.current.close()}><Icon name="close"/></button>
-        <div className="large"><img key={step} alt={current.title} width="1712" height="1328" src={'/assets/'+step+'.webp'}/></div>
+        {open && <Preview key={step} step={current}/>}
         {tabs}{caption}
       </div>
     </dialog>
@@ -77,7 +98,7 @@ createRoot(document.querySelector('#tour')).render(
 )
 
 const features = [
-  ['keys','Клавиатура и мышь','Переноси привязки действий и движения, в том числе на боковые кнопки мыши и колесо. Настройки геймпада остаются на своём ПК.'],
+  ['keys','Клавиатура и мышь','Перенеси назначения клавиш и кнопок мыши, включая боковые кнопки и колесо. Настройки геймпада не изменятся.'],
   ['aim','Чувствительность и прицел','Сохрани привычную скорость мыши, чувствительность при приближении и внешний вид прицела.'],
   ['sound','Звук и интерфейс','Перенеси громкость звуков и голосового чата, масштаб интерфейса и подсказки. Устройства ввода и вывода останутся местными.'],
   ['screen','Графика и экран','По умолчанию разрешение, качество графики и поле зрения останутся как на этом ПК. Для переноса сними флажок «Оставить графику этого ПК».']

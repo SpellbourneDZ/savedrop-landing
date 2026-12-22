@@ -32,7 +32,7 @@ window.addEventListener('hashchange', openPolicy)
 document.querySelectorAll('a[href="#privacy"],a[href="#signing"]').forEach(link => {
   link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true })
 })
-openPolicy()
+window.addEventListener('load', openPolicy, {once:true})
 
 const enter = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) {
