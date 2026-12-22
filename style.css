@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./guides/guides.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face { font-family: Medeo; src: url(/assets/MedeoSans-Regular.ttf); font-display: swap }
@@ -282,9 +283,7 @@ details p:last-child { padding-bottom:28px }
 details a { text-decoration:underline; text-underline-offset:3px; color:var(--link) }
 details[open] p { animation: appear .25s var(--ease-out) }
 .closing { position:relative; isolation:isolate; overflow:clip }
-.closing::before { content:''; position:absolute; inset:0; z-index:-2;
-  background:radial-gradient(ellipse 65% 24% at 37% 107%,#ffffe7,transparent),
-    linear-gradient(var(--page) 56%,var(--accent) 83%,#edffb2) }
+.closing::before { content:''; position:absolute; inset:0; z-index:-2 }
 .closing .atmosphere { z-index:-1 }
 .farewell { text-align:center; padding:90px 20px 110px }
 .badge { margin:auto auto 22px }
@@ -379,7 +378,7 @@ footer .brand { font-size:22px }
   details p { font-size:15px }
   summary { font-size:18px; gap:14px }
   .farewell { padding:66px 18px 85px }
-  .closing::before { background:linear-gradient(var(--page) 48%,var(--accent) 64%,#eeffb7) }
+  .closing::before { background:linear-gradient(var(--page) 315px,var(--accent) 406px,#eeffb7) }
   .badge { width:58px }
   .farewell p { font-size:14px }
   .policies { display:grid; gap:16px }

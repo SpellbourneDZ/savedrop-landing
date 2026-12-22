@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import Typograf from 'typograf'
+import { gamePages } from './guides/pages.js'
 
 // Keep technical strings (Windows 11 x64, versions) intact. Use the Russian
 // short-word list so abbreviations like ПК can end a line.
@@ -14,7 +15,6 @@ tp.setSetting('common/html/processingAttrs', 'attrs', ['title', 'alt', 'placehol
 const typography = {
   name: 'savedrop-typography',
   enforce: 'post',
-  transformIndexHtml: html => tp.execute(html),
   // Vite has already converted JSX text to string literals. Process those
   // at build time, without shipping Typograf or touching the live DOM.
   transform(code, id) {
@@ -39,6 +39,6 @@ const typography = {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), typography],
+  plugins: [tailwindcss(), typography, gamePages(tp)],
   esbuild: { jsx: 'automatic' },
 })

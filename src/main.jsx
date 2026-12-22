@@ -7,7 +7,7 @@ import { alignInitialSection } from './motion.js'
 import { GameCarousel } from './GameCarousel'
 
 import('./clouds.js').catch(() => document.documentElement.classList.remove('dynamic-sky'))
-import('./hardware.js').then(({startHardware}) => startHardware())
+if (document.querySelector('.orbit')) import('./hardware.js').then(({startHardware}) => startHardware())
   .catch(() => document.documentElement.classList.remove('dynamic-models'))
 
 const icons = {
@@ -89,14 +89,6 @@ function Showcase() {
   </>
 }
 
-createRoot(document.querySelector('#showcase')).render(<Showcase/>)
-const gameRoot = document.getElementById('game-carousel')
-const games = Array.from(gameRoot.querySelectorAll('figure'), figure => {
-  const img = figure.querySelector('img')
-  return { src: img.src, title: img.alt, width: img.getAttribute('width'), height: img.getAttribute('height') }
-})
-createRoot(gameRoot).render(<GameCarousel items={games}/>)
-
 function StarCount({href}) {
   const [count, setCount] = useState(null)
   useEffect(() => {
@@ -135,16 +127,6 @@ function StarCount({href}) {
   </span>
 }
 
-const star = document.getElementById('star')
-const starLink = star.querySelector('a')
-createRoot(star).render(
-  <GlassButton asChild size="xl" className="star-link" icon={<Icon name="github"/>} iconPosition="start">
-    <a href={starLink.href} target={starLink.target} rel={starLink.rel}>
-      {starLink.textContent}<StarCount href={starLink.href}/>
-    </a>
-  </GlassButton>
-)
-
 const features = [
   {value:'keys', title:'Клавиатура и мышь', short:'Клавиши',
    text:'Сохрани назначения клавиш, боковых кнопок мыши и колеса прокрутки. Настройки геймпада останутся без изменений'},
@@ -182,4 +164,24 @@ function Explore() {
     </div>
   </div>
 }
-createRoot(document.getElementById('explore')).render(<Explore/>)
+
+const showcase = document.getElementById('showcase')
+if (showcase) {
+  createRoot(showcase).render(<Showcase/>)
+  createRoot(document.getElementById('explore')).render(<Explore/>)
+  const gameRoot = document.getElementById('game-carousel')
+  const games = Array.from(gameRoot.querySelectorAll('figure img'), img => ({
+    src: img.src, title: img.alt, width: img.getAttribute('width'), height: img.getAttribute('height')
+  }))
+  createRoot(gameRoot).render(<GameCarousel items={games}/>)
+
+  const star = document.getElementById('star')
+  const starLink = star.querySelector('a')
+  createRoot(star).render(
+    <GlassButton asChild size="xl" className="star-link" icon={<Icon name="github"/>} iconPosition="start">
+      <a href={starLink.href} target={starLink.target} rel={starLink.rel}>
+        {starLink.textContent}<StarCount href={starLink.href}/>
+      </a>
+    </GlassButton>
+  )
+}
