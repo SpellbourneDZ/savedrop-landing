@@ -70,7 +70,6 @@ p { text-wrap: pretty }
 #bar.scrolled::before, #bar.expanded::before { opacity:1 }
 .brand { font-size:25px; letter-spacing:-.055em; font-weight:700; gap:9px; line-height:1 }
 .brand img,.badge { height:auto }
-footer .brand img,.badge { box-shadow:0 4px 12px #1124081c,0 1px 2px #11240829 }
 nav { gap:clamp(24px,3vw,44px); font-size:15px; letter-spacing:-.02em }
 nav a,.policies a { transition:opacity .18s ease }
 .utilities { gap:8px }
