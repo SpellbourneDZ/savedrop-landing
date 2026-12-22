@@ -18,7 +18,7 @@ vec3 sky(vec2 uv) {
   vec3 top = vec3(.33,.66,.99);
   vec3 bottom = vec3(.75,.95,1.);
   vec3 daylight = mix(bottom,top,smoothstep(.04,1.15,h));
-  vec3 dusk = mix(vec3(.035,.25,.49), vec3(.003,.034,.093),smoothstep(.08,1.0,h));
+  vec3 dusk = mix(vec3(.03,.216,.425), vec3(.003,.029,.08),smoothstep(.08,1.0,h));
   return mix(daylight,dusk,night);
 }
 

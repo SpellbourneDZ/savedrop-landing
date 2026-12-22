@@ -43,24 +43,33 @@
   --subtle:#c3d2e8;
 }
 body { margin: 0; overflow-x:clip; font: 18px/1.48 Medeo, Arial, sans-serif; -webkit-font-smoothing: antialiased }
-.night-sky { display:none }
+.night-sky { display:none; --sky-x:0px; --sky-y:80px }
 .dark .night-sky {
   display:block; position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
   background:
-    radial-gradient(ellipse 75% 82% at 2% 16%,#112a4b9c,transparent),
-    radial-gradient(ellipse 70% 66% at 94% 85%,#12264b94,transparent),
-    radial-gradient(ellipse 55% 60% at 60% 8%,#151f3859,transparent),#050b17
+    radial-gradient(ellipse 75% 82% at 2% 16%,#0e233f9c,transparent),
+    radial-gradient(ellipse 70% 66% at 94% 85%,#0f203f94,transparent),
+    radial-gradient(ellipse 55% 60% at 60% 8%,#11192f59,transparent),#040913
 }
-.night-sky::before,.night-sky::after { content:''; position:absolute; inset:-48px }
-.night-sky::before { background:url(/assets/stars-far.svg) }
+.night-sky::before,.night-sky::after { content:''; position:absolute; inset:-54px }
+.night-sky::before { background:url(/assets/stars-far.svg?v=2) }
 .night-sky::after {
-  background:url(/assets/stars-near.svg);
+  inset:-116px -64px;
+  background:url(/assets/stars-near.svg?v=2);
   mask-image:linear-gradient(90deg,#000,#000a 42% 58%,#000)
 }
 @media (prefers-reduced-motion:no-preference) {
+  /* translate отвечает за параллакс, transform сохраняет медленный дрейф. */
   @keyframes starlight { to { transform:translate3d(44px,-18px,0) } }
-  .night-sky::before { animation:starlight 92s -31s linear infinite alternate }
-  .night-sky::after { animation:starlight 39s -9s linear infinite alternate }
+  .night-sky::before,.night-sky::after { transition:translate .42s var(--ease-out) }
+  .night-sky::before {
+    translate:calc(var(--sky-x) / 3) calc(var(--sky-y) / 3);
+    animation:starlight 92s -31s linear infinite alternate
+  }
+  .night-sky::after {
+    translate:var(--sky-x) var(--sky-y);
+    animation:starlight 39s -9s linear infinite alternate
+  }
 }
 ::selection { color:var(--on-accent); background:var(--accent) }
 a,button,summary { -webkit-tap-highlight-color: transparent; cursor: pointer; touch-action: manipulation }
