@@ -17,18 +17,11 @@ function NativeStrip({ items, active, onChange, controls }) {
     }
     const move = delta => center(count + (index.current + delta) % count)
     controls.current = {move}
-    function wheel(event) {
-      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
-      event.preventDefault()
-      row.scrollBy({left: event.deltaY * (event.deltaMode ? 30 : 1)})
-    }
-    row.addEventListener('wheel', wheel, {passive:false})
     const resize = new ResizeObserver(() => center(index.current))
     resize.observe(row)
     center(index.current)
     return () => {
       resize.disconnect()
-      row.removeEventListener('wheel', wheel)
       controls.current = null
     }
   }, [controls, count, onChange])
@@ -91,7 +84,7 @@ const options = {
   autoplay: true,
   interval: 2,
   captions: true,
-  captureWheel: true
+  captureWheel: false
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')

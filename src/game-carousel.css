@@ -3,8 +3,7 @@
 #game-carousel {
   --stage-height: clamp(334px, 49.44vw, 544px);
   --card-width: calc(var(--stage-height) * .54 * .75);
-  width: min(100%, 1100px);
-  margin: 0 auto;
+  width: 100%;
 }
 .game-stage { height: var(--stage-height); position: relative; isolation: isolate }
 .game-stage > :focus-visible { outline: 2px solid var(--link); outline-offset: -3px }
