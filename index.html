@@ -6,6 +6,15 @@
   <title>SaveDrop — перенос игровых настроек между компьютерами</title>
   <meta name="description" content="Переноси настройки THE FINALS и ARC Raiders на другой ПК по коду или через ZIP. Сохрани графику компьютера и верни прежние настройки после игры.">
   <meta name="theme-color" content="#a9d8ff">
+  <script>
+    // Устанавливаем тему до первой отрисовки страницы.
+    let preference
+    try { preference = localStorage.getItem('savedrop-theme') } catch {}
+    if (preference === 'dark' || (!preference && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark')
+      document.querySelector('meta[name="theme-color"]').content = '#091326'
+    }
+  </script>
   <link rel="icon" href="/assets/logo.svg">
   <link rel="preload" href="/assets/MedeoSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/sky.webp" as="image">
@@ -21,6 +30,7 @@
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="utilities">
+      <div id="theme"></div>
       <div id="repository"><a href="https://github.com/SpellbourneDZ/savedrop">GitHub ↗</a></div>
       <button id="menu" type="button" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
@@ -94,8 +104,10 @@
         </details>
       </div>
     </section>
+  </main>
+  <div class="closing">
+    <img class="horizon" src="/assets/sky.webp" loading="lazy" alt="" width="1672" height="941">
     <section class="farewell" aria-label="Скачать программу">
-      <img class="horizon" src="/assets/sky.webp" loading="lazy" alt="" width="1672" height="941">
       <div class="enter">
         <img src="/assets/logo.svg" width="72" height="72" alt="" class="badge">
         <h2>Играй как дома.</h2>
@@ -103,15 +115,15 @@
         <p>Бесплатно, без установки и регистрации.</p>
       </div>
     </section>
-  </main>
-  <footer class="wrap">
-    <a class="brand" href="#top"><img src="/assets/logo.svg" alt="" width="34" height="34">SaveDrop</a>
-    <div class="policies">
-      <a href="https://github.com/SpellbourneDZ/savedrop">Исходный код</a>
-      <a href="#signing">Политика подписи кода</a>
-      <a href="#privacy">Конфиденциальность</a>
-    </div>
-    <a class="up" href="#top" aria-label="Наверх">↑</a>
-  </footer>
+    <footer class="wrap">
+      <a class="brand" href="#top"><img src="/assets/logo.svg" alt="" width="34" height="34">SaveDrop</a>
+      <div class="policies">
+        <a href="https://github.com/SpellbourneDZ/savedrop">Исходный код</a>
+        <a href="#signing">Политика подписи кода</a>
+        <a href="#privacy">Конфиденциальность</a>
+      </div>
+      <a class="up" href="#top" aria-label="Наверх">↑</a>
+    </footer>
+  </div>
 </body>
 </html>
