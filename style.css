@@ -55,7 +55,7 @@ nav a:hover, footer a:hover, summary:hover { color: var(--mint) }
   mask-composite: intersect;
 }
 .intro { position: relative; padding: 72px 0 104px }
-h1 { font-size: clamp(58px, 5.85vw, 84px); line-height: 1.04; letter-spacing: -.061em }
+h1 { font-size: clamp(58px, 5.85vw, 84px); line-height: 1.04; letter-spacing: -.04em }
 em { color: var(--mint); font-style: normal }
 .intro p { margin: 28px 0 38px; width: min(40vw, 514px); font-size: clamp(18px, 1.44vw, 21px); line-height: 1.47; color: #b7bbc1 }
 .actions { gap: 30px }
@@ -69,7 +69,7 @@ em { color: var(--mint); font-style: normal }
 .band { background: #0a0b0d; border-block: 1px solid var(--line) }
 .demo, .split { display: grid; grid-template-columns: 39% 54%; gap: 7%; padding-block: clamp(74px, 8vw, 116px) }
 .demo { align-items: center }
-h2 { font-size: clamp(36px, 3.7vw, 52px); line-height: 1.09; letter-spacing: -.048em }
+h2 { font-size: clamp(36px, 3.7vw, 52px); line-height: 1.09; letter-spacing: -.035em }
 .steps { margin-top: 38px }
 .steps button {
   display: grid; grid-template-columns: 41px 1fr; align-items: baseline; width: 100%; padding: 22px 0;
@@ -86,7 +86,7 @@ h2 { font-size: clamp(36px, 3.7vw, 52px); line-height: 1.09; letter-spacing: -.0
 .preview span, .close { position: absolute; display: grid; place-items: center; border-radius: 50%; background: #23272a; border: 1px solid #ffffff33; width: 44px; height: 44px }
 .preview span { bottom: -17px; right: -17px; transition: background .2s }
 .preview:hover span, .close:hover { background: #394340 }
-dialog { background: transparent; padding: 0; border: none; overflow: visible; width: min(90vw, 106vh, 1180px); border-radius: 14px }
+dialog { background: transparent; padding: 0; border: none; overflow: visible; width: min(90vw, calc(125dvh - 145px), 1180px); border-radius: 14px }
 dialog::backdrop { background: #000d; backdrop-filter: blur(7px) }
 .close { top: -54px; right: 0 }
 body:has(dialog[open]) { overflow: hidden }
@@ -127,7 +127,7 @@ footer .brand { font-size: 21px }
   .status, .platform { font-size: 14px }
   .hero .wrap { flex-direction: column-reverse; min-height: auto; align-items: stretch }
   .intro { padding: clamp(30px, 8vw, 55px) 0 0 }
-  h1 { font-size: min(11.25vw, 68px) }
+  h1 { font-size: min(10.7vw, 68px) }
   .intro p { margin: 20px 0 26px; width: auto; font-size: 17px }
   .keyboard { position: static; transform: none; width: 136%; margin: -2% 0 -7% -26% }
   .actions { flex-wrap: wrap; gap: 16px 20px }
@@ -144,9 +144,9 @@ footer .brand { font-size: 21px }
   .settings li + li, details + details { margin-top: 19px; padding-top: 19px }
   .settings small { display: block; margin: 4px 0 0 }
   footer { height: 84px }
-  dialog { width: 96vw }
+  dialog { width: min(96vw, calc(125dvh - 145px)) }
 }
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .actions { gap: 12px }
   .cta { font-size: 15px; padding: 14px 12px; gap: 6px }
   .platform { font-size: 13px }
