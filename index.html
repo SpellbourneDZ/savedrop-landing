@@ -18,6 +18,18 @@
       document.querySelector('meta[name="theme-color"]').content = '#091326'
     }
   </script>
+  <script>
+    // Layero adds the counter. Listen once, including before React renders the buttons.
+    function trackSaveDropLink(event) {
+      if (event.defaultPrevented || event.button !== (event.type === 'auxclick' ? 1 : 0)) return
+      const link = event.target.closest('a[href]')
+      if (!link || link.hostname !== 'github.com') return
+      const goal = link.pathname.toLowerCase().endsWith('/savedrop.exe') ? 'savedrop_download' : 'savedrop_github'
+      window.ym?.(115282957, 'reachGoal', goal)
+    }
+    document.addEventListener('click', trackSaveDropLink)
+    document.addEventListener('auxclick', trackSaveDropLink)
+  </script>
   <!-- Cloud Upload, Lucide. Условия использования знака в /lucide-license.txt -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico?v=lime">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-lime.png">
@@ -174,6 +186,7 @@
         <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК</p>
         <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена</p>
         <p>Сайт размещён на Layero. Браузер запрашивает у GitHub число звёзд репозитория и загружает оттуда файлы выпусков по твоей команде. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></p>
+        <p>Сайт использует Яндекс Метрику с <a href="https://yandex.ru/support/metrica/ru/webvisor/info">Вебвизором</a> для анализа посещений. Метрика отдельно учитывает нажатия на кнопки скачивания и переходы на GitHub</p>
       </section>
       <section id="licenses">
         <h3>Модели и&nbsp;лицензии</h3>
