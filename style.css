@@ -199,9 +199,9 @@ dialog { background:none; color:white; border:0; width:min(96vw,1460px); max-wid
 dialog::backdrop { background:#06142eda; backdrop-filter:blur(19px) }
 .viewer { display:flex; flex-direction:column; align-items:center; padding:8px 0; position:relative }
 .large { margin:0 auto 15px;
-  aspect-ratio:1100/632; border-radius:15px; outline:1px solid #fff4; overflow:auto; overscroll-behavior:contain }
+  aspect-ratio:1096/730; border-radius:15px; outline:1px solid #fff4; overflow:auto; overscroll-behavior:contain }
 .large button { display:block; width:100%; cursor:zoom-in }
-.large button[aria-pressed=true] { width:clamp(1100px,170%,2200px); cursor:zoom-out }
+.large button[aria-pressed=true] { width:clamp(1096px,170%,2192px); cursor:zoom-out }
 .large:focus-within { outline:2px solid #c1e6ff }
 .large img { width:100%; height:auto }
 .dismiss { background:var(--glass-fill); color:var(--ink); position:absolute; top:6px; right:0; z-index:2 }
@@ -210,7 +210,7 @@ dialog::backdrop { background:#06142eda; backdrop-filter:blur(19px) }
 .viewer .caption p { font-size:16px; margin-top:6px; color:#e4ecfc }
 @media (max-aspect-ratio: 17/10), (max-width:999px) {
   .viewer { padding-top:56px }
-  .large { width:min(100%,max(350px,calc((100dvh - 255px)*1100/632))) }
+  .large { width:min(100%,max(350px,calc((100dvh - 255px)*1096/730))) }
 }
 @media (min-aspect-ratio: 17/10) and (min-width:1000px) {
   .viewer { display:grid; grid-template-columns:minmax(0,1fr) 335px; column-gap:23px; align-content:center }

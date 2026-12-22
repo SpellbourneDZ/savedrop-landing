@@ -70,11 +70,11 @@ for (const slot of document.querySelectorAll('.download-slot, #repository')) {
 
 const steps = [
   {value:'save', label:'Дома', title:'Сохрани настройки дома',
-   text:'Закрой игры и выбери нужные в библиотеке SaveDrop. Задай код для облачной копии или сохрани ZIP на флешку'},
+   text:'Закрой игры и выбери нужные в библиотеке. Нажми «Сохранить в облако» и задай код или выбери «Сохранить архив» для ZIP'},
   {value:'load', label:'В клубе', title:'Загрузи на другом ПК',
    text:'Запусти игру один раз и закрой её. На вкладке «Загрузить» введи код или открой ZIP. Выбери игры и свой профиль, затем нажми «Применить настройки»'},
   {value:'restore', label:'После игры', title:'Верни всё как было',
-   text:'Закрой игру и нажми «Вернуть прежние настройки». SaveDrop восстановит файлы, которые заменил при последнем переносе'}
+   text:'Закрой игру. На вкладке «Загрузить» нажми «Вернуть прежние настройки». Проверь список игр и нажми «Восстановить»'}
 ]
 
 function Preview({step}) {
@@ -92,7 +92,7 @@ function Preview({step}) {
   }
   return <div className="large">
     <button onClick={toggle} aria-pressed={zoom} aria-label="Увеличить снимок">
-      <img alt={step.title} width="2200" height="1264" src={'/assets/'+step.value+'-1.2.2.webp'}/>
+      <img alt={step.title} width="2192" height="1460" src={'/assets/'+step.value+'-1.3.0.webp'}/>
     </button>
   </div>
 }
@@ -110,7 +110,7 @@ function Showcase() {
     </div>
   return <>
     <button className="frame" onClick={()=>{setOpen(true); viewer.current.showModal()}} aria-haspopup="dialog" aria-label="Открыть обзор программы">
-      {steps.map(item => <img key={item.value} width="2200" height="1264" src={'/assets/'+item.value+'-1.2.2.webp'}
+      {steps.map(item => <img key={item.value} width="2192" height="1460" src={'/assets/'+item.value+'-1.3.0.webp'}
         alt={item.title} aria-hidden={item !== current} className={item===current?'selected':''}/>)}
       <span className="zoom"><Icon name="zoom"/></span>
     </button>
