@@ -104,12 +104,30 @@
           <summary>Можно обойтись без облака?</summary>
           <p>Да. Выбери «Сохранить в ZIP», перенеси архив на другой компьютер и открой его на вкладке «Загрузить настройки». Для этого не нужны интернет и код.</p>
         </details>
+        <details id="signing">
+          <summary>Как проверить подпись программы?</summary>
+          <p>Версия 1.0.0 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.0.0">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT.</p>
+          <p>За код, проверку изменений и одобрение запросов на подпись отвечает <a href="https://github.com/SpellbourneDZ">SpellbourneDZ</a>. Для подписи допускаются только сборки из открытого репозитория клиента, созданные в GitHub Actions. Каждый запрос требует ручного одобрения.</p>
+          <p>Для будущих выпусков планируем использовать <a href="https://signpath.io/">SignPath.io</a> по бесплатной программе <a href="https://signpath.org/">SignPath Foundation</a>. Участие пока не подтверждено. <a href="#privacy">Как обрабатываются данные</a>.</p>
+        </details>
+        <details id="privacy">
+          <summary>Конфиденциальность и хранение данных</summary>
+          <p>Перенос через ZIP работает локально. SaveDrop читает файлы настроек игр и проверяет, закрыты ли игры. Перед заменой программа сохраняет оригиналы на этом ПК. Архив ZIP и резервные копии на диске не зашифрованы.</p>
+          <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК.</p>
+          <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена.</p>
+          <p>Сайт размещён на Layero, а файлы выпусков загружаются с GitHub. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</p>
+        </details>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.svg" width="27" height="27" alt="">SaveDrop</a>
+    <div class="policies">
+      <a href="https://github.com/SpellbourneDZ/savedrop">Исходный код</a>
+      <a href="#signing" lang="en">Code signing policy</a>
+      <a href="#privacy">Конфиденциальность</a>
+    </div>
     <a href="#top">Наверх ↑</a>
   </footer>
 

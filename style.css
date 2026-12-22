@@ -106,6 +106,7 @@ summary::after { content: "+"; color: var(--mint); font: 26px/1 Arial, sans-seri
 details[open] summary::after { content: "−" }
 details p { padding-right: 28px }
 footer .brand { font-size: 21px }
+.policies { display: flex; flex-wrap: wrap; gap: 12px clamp(18px, 2vw, 32px); font-size: 15px }
 
 @media (max-width: 1020px) {
   .wrap { width: 90% }
@@ -144,7 +145,8 @@ footer .brand { font-size: 21px }
   .settings li, summary { gap: 14px; font-size: 19px }
   .settings li + li, details + details { margin-top: 19px; padding-top: 19px }
   .settings small { display: block; margin: 4px 0 0 }
-  footer { height: 84px }
+  footer { height: auto; padding-block: 28px; flex-wrap: wrap; gap: 22px }
+  .policies { order: 1; width: 100% }
   dialog { width: min(96vw, calc(125dvh - 145px)) }
 }
 @media (max-width: 440px) {

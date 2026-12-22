@@ -22,3 +22,14 @@ document.querySelector('.preview').addEventListener('click', () => {
 viewer.addEventListener('click', event => {
   if (event.target === viewer || event.target.closest('.close')) viewer.close();
 });
+
+function openPolicy() {
+  const section = document.getElementById(location.hash.slice(1));
+  if (section instanceof HTMLDetailsElement) section.open = true;
+}
+
+window.addEventListener('hashchange', openPolicy);
+document.querySelectorAll('a[href="#privacy"], a[href="#signing"]').forEach(link => {
+  link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true; });
+});
+openPolicy();
