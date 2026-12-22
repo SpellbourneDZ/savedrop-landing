@@ -11,7 +11,6 @@ uniform vec3 accent;
 // Настройки Motion в GradFlow.
 const float speed = 3.0;
 const float scale = 1.5;
-const float noiseAmount = 0.30;
 
 void main() {
   vec2 uv = screenUV;
@@ -44,8 +43,6 @@ void main() {
 
   vec3 color = mix(base,accent,glow);
   color = mix(color,vec3(1.,1.,.88),core*.97);
-  float grain = fract(sin(dot(screenUV*200.+phase*.1,vec2(12.9898,78.233)))*43758.5453);
-  color *= 1.-noiseAmount*.4*(1.-grain);
   // Плавный стык с фоном раздела вопросов.
   gl_FragColor = vec4(mix(base,color,smoothstep(0.,.16,1.-screenUV.y)),1.);
 }
