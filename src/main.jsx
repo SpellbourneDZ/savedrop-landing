@@ -5,6 +5,7 @@ import { GlassButton } from './components/liquid-glass/glass-button'
 import { GlassTabs } from './components/liquid-glass/glass-tabs'
 import { GlassAccordion, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from './components/liquid-glass/glass-accordion'
 import { alignInitialSection } from './motion.js'
+import { GameCarousel } from './GameCarousel'
 
 import('./clouds.js').catch(() => document.documentElement.classList.remove('dynamic-sky'))
 import('./hardware.js').then(({startHardware}) => startHardware())
@@ -131,6 +132,13 @@ function Showcase() {
 }
 
 createRoot(document.querySelector('#showcase')).render(<Showcase/>)
+const gameRoot = document.getElementById('game-carousel')
+const games = Array.from(gameRoot.querySelectorAll('figure'), figure => {
+  const { src, alt: title } = figure.querySelector('img')
+  return { src, title }
+})
+createRoot(gameRoot).render(<GameCarousel items={games}/>)
+
 createRoot(document.querySelector('#tour')).render(
   <GlassButton size="xl" className="tour" icon={<Icon name="play"/>} iconPosition="start"
     onClick={()=>document.querySelector('.frame').click()}>Как это работает</GlassButton>
