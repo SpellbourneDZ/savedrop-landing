@@ -75,6 +75,7 @@ function mount(container) {
   mesh.frustumCulled = false
   scene.add(mesh)
   let visible = false, frame = 0, last = 0, failed = false
+  const interval = footer ? 1000/60-1 : 1000/24
   let pixels = 630000, slowFrames = 0
   function fail() {
     failed = true
@@ -99,7 +100,7 @@ function mount(container) {
   function tick(now) {
     if (!visible || failed || document.hidden || reduced.matches) return
     const elapsed = now-last
-    if (elapsed >= 1000/24) {
+    if (elapsed >= interval) {
       // Снижаем только разрешение фона при устойчивой нагрузке на GPU.
       slowFrames = elapsed > 70 ? slowFrames + 1 : Math.max(0,slowFrames-1)
       if (slowFrames >= 10 && pixels > 170000) {
@@ -110,7 +111,7 @@ function mount(container) {
       }
       const dt = Math.min(.12,elapsed/1000)
       uniforms.time.value += dt
-      if (footer) uniforms.pointer.value.lerp(pointer,1-Math.exp(-7*dt))
+      if (footer) uniforms.pointer.value.lerp(pointer,1-Math.exp(-6*dt))
       last = now
       draw()
     }
