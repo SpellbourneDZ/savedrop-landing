@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaveDrop — перенос игровых настроек между компьютерами</title>
+  <meta name="description" content="Переноси настройки THE FINALS и ARC Raiders с домашнего ПК в компьютерный клуб по коду или через ZIP. Можно оставить местную графику и вернуть прежние настройки после игры.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preload" href="assets/MedeoSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="34" height="34">SaveDrop</a>
+    <nav aria-label="Разделы страницы">
+      <a href="#demo">Как работает</a>
+      <a href="#settings">Что переносится</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <span class="status">В разработке</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap">
+        <img class="keyboard" src="assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <div class="intro">
+          <h1 id="headline">Твои настройки.<br><em>На любом ПК.</em></h1>
+          <p>Сохрани настройки THE FINALS и ARC Raiders дома. В&nbsp;клубе введи свой код в&nbsp;SaveDrop и&nbsp;играй с&nbsp;привычной чувствительностью, прицелом и&nbsp;биндами.</p>
+          <div class="actions">
+            <a class="cta" href="#demo">Как это работает
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+            <span class="platform">
+              <svg viewBox="0 0 19 19" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 0h9v9H0zM10 0h9v9h-9zM0 10h9v9H0zM10 10h9v9h-9z"/></svg>
+              Windows 10 / 11
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="band">
+      <div class="wrap demo">
+        <div>
+          <h2>Как это работает</h2>
+          <div class="steps">
+            <button type="button" aria-pressed="true" aria-controls="screen" data-image="save" data-title="Сохранение настроек двух игр">
+              <span class="num">01</span><span>Сохрани дома</span>
+              <span class="hint">Закрой игры и выбери одну или обе в SaveDrop. Сохрани настройки в облако по своему коду или запиши ZIP на флешку.</span>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="screen" data-image="load" data-title="Загрузка по коду или из ZIP">
+              <span class="num">02</span><span>Загрузи в клубе</span>
+              <span class="hint">Запусти игру один раз и закрой её. Введи код в SaveDrop или открой ZIP. Выбери настройки и примени их до запуска игры.</span>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="screen" data-image="restore" data-title="Подтверждение восстановления настроек">
+              <span class="num">03</span><span>Верни всё как было</span>
+              <span class="hint">После матча закрой игру и нажми «Вернуть прежние настройки». SaveDrop восстановит файлы, которые заменил при последней загрузке на этом ПК.</span>
+            </button>
+          </div>
+        </div>
+        <button class="preview" type="button" aria-haspopup="dialog" aria-label="Увеличить снимок окна SaveDrop">
+          <img id="screen" src="assets/save.webp" alt="Сохранение настроек двух игр" width="1712" height="1328">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="settings" class="wrap split">
+      <div>
+        <h2>Что переносится</h2>
+        <p>Для THE FINALS и ARC Raiders.<br>Настройки геймпада остаются на&nbsp;своём&nbsp;ПК.</p>
+      </div>
+      <ul class="settings">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></svg>Клавиши и кнопки мыши</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5m-11 0h.1"/></svg>Чувствительность мыши и прицел</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>Звук и интерфейс</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-5 0h10"/></svg><div>Графика и экран <small>По желанию</small><p>По умолчанию остаются разрешение, качество графики и угол обзора текущего ПК.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="faq" class="wrap split">
+      <h2>Частые вопросы</h2>
+      <div>
+        <details>
+          <summary>Где скачать SaveDrop?</summary>
+          <p>SaveDrop пока в разработке. Публичной сборки ещё нет. На этой странице можно посмотреть, как работает версия 0.4.2.</p>
+        </details>
+        <details>
+          <summary>Нужна ли установка в клубе?</summary>
+          <p>SaveDrop запускается из одного файла на Windows 10 и 11 x64. Уточни, разрешает ли клуб запуск своих программ и запись в папки настроек игр.</p>
+        </details>
+        <details>
+          <summary>Нужно ли регистрироваться?</summary>
+          <p>Нет. Придумай отдельную фразу от 8 до 64 символов и введи её в программе на обоих ПК. Не используй пароль от других сервисов. Любой, кто знает код, может загрузить или заменить архив.</p>
+        </details>
+        <details>
+          <summary>Что будет, если сохранить по тому же коду?</summary>
+          <p>После подтверждения новый архив целиком заменит предыдущий. Если хочешь перенести обе игры, каждый раз выбирай обе. По коду откроется последняя успешно сохранённая копия.</p>
+        </details>
+        <details>
+          <summary>Можно обойтись без облака?</summary>
+          <p>Да. Выбери «Сохранить в ZIP», перенеси архив на другой компьютер и открой его на вкладке «Загрузить настройки». Для этого не нужны интернет и код.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" width="27" height="27" alt="">SaveDrop</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+  <dialog aria-label="Увеличенный снимок окна SaveDrop">
+    <button class="close" type="button" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    <img alt="">
+  </dialog>
+</body>
+</html>
