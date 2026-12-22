@@ -19,10 +19,6 @@ vec3 sky(vec2 uv) {
   vec3 bottom = vec3(.75,.95,1.);
   vec3 daylight = mix(bottom,top,smoothstep(.04,1.15,h));
   vec3 dusk = mix(vec3(.035,.25,.49), vec3(.003,.034,.093),smoothstep(.08,1.0,h));
-  vec2 stars = uv*vec2(aspect,1.)*35.;
-  float star = hash(floor(stars));
-  dusk += vec3(.65,.82,1.) * smoothstep(.84,1.,star)*.86*
-          exp(-820.*dot(fract(stars)-.5,fract(stars)-.5));
   return mix(daylight,dusk,night);
 }
 
@@ -48,6 +44,9 @@ float density(vec3 p, bool fine) {
 void main() {
   vec2 uv = screenUV;
   vec3 air = sky(uv);
+  // Сквозь воздух видно общее звёздное небо. Плотные облака закрывают звёзды.
+  float airAlpha = 1.-night*(.35+.55*smoothstep(.16,.9,uv.y));
+  vec4 skyLayer = vec4(air*airAlpha,airAlpha);
   vec3 rgb = vec3(0.);
   float transmittance = 1.;
   float jitter = hash(gl_FragCoord.xy);
@@ -59,7 +58,7 @@ void main() {
   // На узких экранах камера охватывает больше неба по вертикали.
   float height = mix(.17+(y-.26)*2.12,y,smoothstep(.49,1.22,aspect));
   if (height>.53+.63*smoothstep(.12,.48,abs(x))) {
-    gl_FragColor = vec4(air+(jitter-.5)/255.,1.);
+    gl_FragColor = skyLayer;
     return;
   }
   float z = .012*jitter;
@@ -84,5 +83,5 @@ void main() {
     }
     z += stepSize;
   }
-  gl_FragColor = vec4(rgb+air*transmittance+(jitter-.5)/255.,1.);
+  gl_FragColor = vec4(rgb+(jitter-.5)/255.,1.-transmittance)+skyLayer*transmittance;
 }

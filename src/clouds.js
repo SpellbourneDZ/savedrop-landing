@@ -50,7 +50,7 @@ function mount(container) {
   canvas.className = 'atmosphere'
   canvas.setAttribute('aria-hidden','true')
   // Liquid Glass читает последний кадр между обновлениями фона.
-  const context = canvas.getContext('webgl2', {alpha:false, antialias:false, depth:false, preserveDrawingBuffer:true})
+  const context = canvas.getContext('webgl2', {alpha:!footer, antialias:false, depth:false, preserveDrawingBuffer:true})
   if (!context) {
     container.classList.add('static-sky')
     return

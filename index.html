@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#a9d8ff">
   <script>
     document.documentElement.classList.add('dynamic-sky','dynamic-models')
-    // Устанавливаем тему до первой отрисовки страницы.
+    // Сохраняем явный выбор темы. По умолчанию показываем ночное небо.
     let preference
     try { preference = localStorage.getItem('savedrop-theme') } catch {}
-    if (preference === 'dark' || (!preference && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    if (preference !== 'light') {
       document.documentElement.classList.add('dark')
       document.querySelector('meta[name="theme-color"]').content = '#091326'
     }
@@ -25,6 +25,7 @@
   <script type="module" src="/src/main.jsx"></script>
 </head>
 <body id="top">
+  <div class="night-sky" aria-hidden="true" data-glass-skip></div>
   <header id="bar">
     <a class="brand" href="#top"><img src="/assets/keycap-clear.png" alt="" width="34" height="34">SaveDrop</a>
     <nav id="navigation" aria-label="Разделы страницы">
