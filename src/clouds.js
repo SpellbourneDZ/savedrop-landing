@@ -1,10 +1,11 @@
 import {
   WebGLRenderer, Mesh, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial,
-  Data3DTexture, LinearFilter, RepeatWrapping, RGFormat
+  Color, Data3DTexture, LinearFilter, RepeatWrapping, RGFormat, Vector3
 } from 'three'
-import fragmentShader from './clouds.frag?raw'
+import clouds from './clouds.frag?raw'
+import gradflow from './horizon.frag?raw'
 
-// Одно периодическое поле для обеих камер. Первый канал задаёт клубы пара
+// Периодическое поле первого экрана. Первый канал задаёт клубы пара
 // (расстояние до ближайшего центра), второй — более крупные неоднородности.
 function makeField() {
   const size = 64
@@ -40,12 +41,11 @@ function makeField() {
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const root = document.documentElement
-let field
 const camera = new OrthographicCamera(-1,1,1,-1,0,2)
 const geometry = new PlaneGeometry(2,2)
 
 function mount(container) {
-  const horizon = container.classList.contains('closing')
+  const footer = container.querySelector('footer')
   const canvas = document.createElement('canvas')
   canvas.className = 'atmosphere'
   canvas.setAttribute('aria-hidden','true')
@@ -55,15 +55,19 @@ function mount(container) {
     container.classList.add('static-sky')
     return
   }
-  field ??= makeField()
   const renderer = new WebGLRenderer({canvas,context})
   const scene = new Scene()
+  const pointer = new Vector3(.5,.2,0)
+  const color = key => new Color(getComputedStyle(root).getPropertyValue(key).trim()).convertLinearToSRGB()
   const uniforms = {
-    field: {value:field}, night:{value:0}, time:{value:0},
-    horizon:{value:horizon}, aspect:{value:1}
+    time:{value:0}, aspect:{value:1},
+    ...(footer ? {
+      base:{value:color('--page')}, accent:{value:color('--accent')},
+      footerHeight:{value:0}, pointer:{value:pointer.clone()}
+    } : { field:{value:makeField()}, night:{value:0} })
   }
   const material = new ShaderMaterial({
-    uniforms, fragmentShader, depthTest:false, depthWrite:false,
+    uniforms, fragmentShader:footer ? gradflow : clouds, depthTest:false, depthWrite:false,
     vertexShader:`varying vec2 screenUV;
       void main(){screenUV=uv; gl_Position=vec4(position.xy,0.,1.);}`
   })
@@ -86,11 +90,10 @@ function mount(container) {
   canvas.addEventListener('webglcontextlost',fail)
   function draw() {
     if (!visible || failed || document.hidden) return
-    uniforms.night.value = root.classList.contains('dark') ? 1 : 0
     renderer.render(scene,camera)
     if (!failed && !canvas.isConnected) {
       container.append(canvas)
-      container.classList.add('has-clouds')
+      if (!footer) container.classList.add('has-clouds')
     }
   }
   function tick(now) {
@@ -105,7 +108,9 @@ function mount(container) {
         resize()
         return
       }
-      uniforms.time.value += Math.min(.12,elapsed/1000)
+      const dt = Math.min(.12,elapsed/1000)
+      uniforms.time.value += dt
+      if (footer) uniforms.pointer.value.lerp(pointer,1-Math.exp(-7*dt))
       last = now
       draw()
     }
@@ -114,6 +119,7 @@ function mount(container) {
   function sync() {
     cancelAnimationFrame(frame)
     last = performance.now()
+    if (footer && reduced.matches) uniforms.pointer.value.z = 0
     draw()
     if (visible && !document.hidden && !reduced.matches && !failed) frame = requestAnimationFrame(tick)
   }
@@ -122,15 +128,32 @@ function mount(container) {
     if (!w || !h) return
     const scale = Math.min(1.25,Math.sqrt(pixels/(w*h)))
     uniforms.aspect.value = w/h
+    if (footer) uniforms.footerHeight.value = footer.offsetHeight/h
     renderer.setSize(Math.round(w*scale),Math.round(h*scale),false)
     sync()
   }
-  new ResizeObserver(resize).observe(container)
+  const observer = new ResizeObserver(resize)
+  observer.observe(container)
+  if (footer) {
+    observer.observe(footer)
+    container.addEventListener('pointermove',event=>{
+      if (reduced.matches || event.pointerType === 'touch') return
+      const box = container.getBoundingClientRect()
+      pointer.set((event.clientX-box.left)/box.width,1-(event.clientY-box.top)/box.height,1)
+    },{passive:true})
+    container.addEventListener('pointerleave',()=>{ pointer.z = 0 })
+  }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     sync()
   }).observe(container)
-  new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['class']})
+  function theme() {
+    if (footer) uniforms.base.value = color('--page')
+    else uniforms.night.value = root.classList.contains('dark') ? 1 : 0
+    draw()
+  }
+  theme()
+  new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['class']})
   document.addEventListener('visibilitychange',sync)
   reduced.addEventListener('change',sync)
 }

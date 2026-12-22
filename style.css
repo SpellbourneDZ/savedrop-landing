@@ -247,21 +247,18 @@ details p { padding:0 7% 18px 0; color:var(--text); font-size:17px }
 details p:last-child { padding-bottom:28px }
 details a { text-decoration:underline; text-underline-offset:3px; color:var(--link) }
 details[open] p { animation: appear .25s var(--ease-out) }
-.closing { position:relative; isolation:isolate; background:var(--page); overflow:clip }
-.horizon { z-index:-2; background:url(/assets/day-bottom.webp) 50% 45% / cover; mask-image:linear-gradient(transparent,#000 32%) }
-.dark .horizon { background-image:url(/assets/night-bottom.webp) }
-.closing::before { content:''; position:absolute; inset:0; background:linear-gradient(transparent 55%,#fff3); z-index:-1 }
-.dark .closing::before {
-  background:radial-gradient(ellipse 32% 21% at 50% 63%,#031532a6,transparent),
-    linear-gradient(transparent 66%,#020b244d)
-}
+.closing { position:relative; isolation:isolate; overflow:clip;
+  background:radial-gradient(ellipse 65% 24% at 37% 107%,#ffffe7,transparent),
+    linear-gradient(var(--page) 56%,var(--accent) 83%,#edffb2) }
+.closing .atmosphere { z-index:-1 }
 .farewell { text-align:center; padding:90px 20px 110px }
 .badge { margin:auto auto 22px }
 .farewell h2 { margin-bottom:30px }
 .farewell p { margin-top:16px; font-size:16px; color:var(--on-sky) }
-footer { justify-content:space-between; gap:20px; min-height:114px; padding-block:26px }
+footer { justify-content:space-between; gap:20px; min-height:114px; padding-block:26px;
+  color:var(--on-accent); --link:#33520a; --glass-hover:#ffffffad }
 footer .brand { font-size:22px }
-.policies { gap:clamp(16px,2.7vw,40px); color:var(--on-sky); font-size:15px }
+.policies { gap:clamp(16px,2.7vw,40px); font-size:15px }
 .up { background:#ffffff75; backdrop-filter:blur(14px); border:1px solid #ffffff99; font-size:22px }
 
 @media (hover:hover) and (pointer:fine) {
@@ -370,8 +367,7 @@ footer .brand { font-size:22px }
   .choices [data-glass-accordion-item] { padding-inline:16px }
   summary { font-size:18px; gap:14px }
   .farewell { padding:66px 18px 85px }
-  .dark .horizon { background-position:72% 50%; top:-17%; mask-image:linear-gradient(transparent 17%,#000 34%,#000 88%,transparent) }
-  .dark .closing::before { background:linear-gradient(transparent 22%,#0416338c 49%,transparent 78%) }
+  .closing { background:linear-gradient(var(--page) 48%,var(--accent) 64%,#eeffb7) }
   .badge { width:58px }
   .farewell p { font-size:14px }
   .policies { display:grid; gap:16px }
@@ -391,7 +387,6 @@ footer .brand { font-size:22px }
   .atmosphere { animation:sky-in .45s ease-out both }
   @keyframes sky-in { from { opacity:0 } to { opacity:1 } }
 }
-.closing .atmosphere { z-index:-2; mask-image:linear-gradient(transparent,#000 30%) }
 .has-clouds.sky::after { background:linear-gradient(transparent 74%,var(--page)) }
 
 /* Мягкий переход от центра переключателя до дальнего угла экрана. */
@@ -416,7 +411,7 @@ footer .brand { font-size:22px }
 .dark:not(.dynamic-models) .piece::before { filter:brightness(.91) drop-shadow(0 16px 27px #04112855) }
 .dark:not(.dynamic-mouse) .mouse::before { background-image:url(/assets/mouse-night.webp); filter:drop-shadow(0 16px 27px #04112855) }
 .dark #bar::before { background:linear-gradient(140deg,#142440e8,#11213cc7); box-shadow:inset 0 1px 1px #ffffff38,0 6px 26px #0002 }
-.dark #menu,.dark .up { border-color:#ffffff30; background:#1b305a70 }
+.dark #menu { border-color:#ffffff30; background:#1b305a70 }
 .dark .expanded nav { background:#12213af5 }
 .dark #tour>* { background:#23395b66; --glass-tint:var(--glass-control) }
 .dark .download-slot>a { box-shadow:0 6px 30px #ccff571f,inset 0 1px 2px #ffffff59 }
