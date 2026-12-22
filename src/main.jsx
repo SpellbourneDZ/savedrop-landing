@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { GlassButton } from './components/liquid-glass/glass-button'
@@ -11,6 +11,7 @@ import('./hardware.js').then(({startHardware}) => startHardware())
   .catch(() => document.documentElement.classList.remove('dynamic-models'))
 
 const icons = {
+  star: <path fill="currentColor" strokeWidth="1.5" d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/>,
   moon: <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/>,
   sun: <><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></>,
   windows: <path fill="currentColor" stroke="none" d="M2 2h9.3v9.3H2zM12.7 2H22v9.3h-9.3zM2 12.7h9.3V22H2zM12.7 12.7H22V22h-9.3z"/>,
@@ -96,11 +97,51 @@ const games = Array.from(gameRoot.querySelectorAll('figure'), figure => {
 })
 createRoot(gameRoot).render(<GameCarousel items={games}/>)
 
+function StarCount({href}) {
+  const [count, setCount] = useState(null)
+  useEffect(() => {
+    const url = 'https://api.github.com/repos' + new URL(href).pathname
+    let pending = false
+    async function refresh(event) {
+      if (document.hidden || pending) return
+      pending = true
+      try {
+        const response = await fetch(url, {
+          credentials: 'omit', referrerPolicy: 'no-referrer',
+          cache: event?.type === 'visibilitychange' ? 'no-cache' : 'default',
+          signal: AbortSignal.timeout(6000)
+        })
+        const value = response.ok ? (await response.json()).stargazers_count : null
+        setCount(Number.isSafeInteger(value) && value >= 0 ? value : null)
+      } catch {
+        setCount(null)
+      } finally {
+        pending = false
+      }
+    }
+    refresh()
+    // Revalidate when the visitor returns from GitHub after starring the repo.
+    document.addEventListener('visibilitychange', refresh)
+    const timer = setInterval(refresh, 5 * 60 * 1000)
+    return () => {
+      document.removeEventListener('visibilitychange', refresh)
+      clearInterval(timer)
+    }
+  }, [href])
+  if (count === null) return null
+  return <span className="star-count">
+    <span className="sr-only">Звёзд на GitHub </span>
+    <Icon name="star"/>{count.toLocaleString('ru-RU')}
+  </span>
+}
+
 const star = document.getElementById('star')
 const starLink = star.querySelector('a')
 createRoot(star).render(
   <GlassButton asChild size="xl" className="star-link" icon={<Icon name="github"/>} iconPosition="start">
-    <a href={starLink.href} target={starLink.target} rel={starLink.rel}>{starLink.textContent}</a>
+    <a href={starLink.href} target={starLink.target} rel={starLink.rel}>
+      {starLink.textContent}<StarCount href={starLink.href}/>
+    </a>
   </GlassButton>
 )
 

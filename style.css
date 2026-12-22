@@ -132,8 +132,11 @@ h1 span { display:block }
   height:58px; gap:11px; font-size:17px; line-height:1; font-weight:600; letter-spacing:-.018em; padding-inline:26px }
 .download-slot>a { color:var(--on-accent); background-color:var(--accent); box-shadow:0 8px 26px #18320526,inset 0 1px 2px #ffffff5e }
 #star>* { background-color:#ffffff5c; color:var(--ink); --glass-tint: #f0fbff }
-#star .star-link { gap:10px; padding-left:23px }
+#star .star-link { min-width:16.75em; gap:10px; padding-inline:23px }
 #star svg { width:20px; height:20px }
+#star .star-count { display:inline-flex; align-items:center; gap:5px; padding-left:12px; margin-left:2px;
+  border-left:1px solid color-mix(in srgb, currentColor 24%, transparent); font-variant-numeric:tabular-nums }
+#star .star-count svg { width:1em; height:1em; color:var(--link) }
 .download svg { width:19px; height:19px }
 .meta { justify-content:center; color:var(--muted-on-sky); margin-top:17px; gap:10px; font-size:14px; line-height:20px }
 .meta i { width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.65 }
