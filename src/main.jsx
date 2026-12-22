@@ -148,7 +148,7 @@ function Explore(){
   const [active, select] = useState('keys')
   return <>
     <div className={'visual '+active} aria-hidden="true" data-glass-skip>
-      <img className="key-photo" src="/assets/keyboard.webp" loading="lazy" alt="" width="1536" height="1024"/>
+      <img className="key-photo" src="/assets/keyboard-lime.webp" loading="lazy" alt="" width="1536" height="1024"/>
       <div className="reticle"><i/><i/><i/><i/><i/></div>
       <div className="waves">{Array.from({length:51},(_,i)=>
         <i key={i} style={{height:(8+Math.sin((i+1)/53*Math.PI)*(33+26*Math.sin(i*.65)+24*Math.cos(i*1.72)))+'%',animationDelay:(-i*.16)+'s'}}/>

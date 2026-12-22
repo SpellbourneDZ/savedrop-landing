@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, Float32BufferAttribute, Group, Mesh, Path, RingGeometry,
+  BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, Mesh, Path,
   Shape, ShapeGeometry
 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -57,10 +57,10 @@ const sections = [
   [.16,.052,.23], [.10,.033,.227], [.04,.013,.225], [0,0,.225]
 ]
 
-function keyShell() {
+function keyShell(profile = sections) {
   const arc = 10, flat = 10, side = arc + flat
-  return surface(side*4,sections.length-1,(_,__,i,j)=>{
-    const [w,r,z] = sections[j]
+  return surface(side*4,profile.length-1,(_,__,i,j)=>{
+    const [w,r,z] = profile[j]
     const corner = Math.floor(i/side)
     const a = corner*PI/2
     const k = i%side
@@ -77,29 +77,43 @@ function polygon(points, path = new Shape()) {
   return path
 }
 
-function keycap(shell, material, ink, symbol) {
+// Вставка толщиной 0,025 с полированными краями под прозрачной поверхностью.
+function inlay(shape) {
+  const geometry = new ExtrudeGeometry(shape, {
+    depth:.013, bevelSize:.006, bevelThickness:.006, bevelSegments:3, curveSegments:40
+  })
+  geometry.translate(0,0,.199)
+  return geometry
+}
+
+function keycap(shell, plate, materials, symbol) {
   const group = new Group()
-  part(group,shell,material)
-  // Печатные знаки состоят из контуров на лицевой грани.
   if (symbol === 'w') {
+    part(group,shell,materials.porcelain)
     const w = polygon([[-.253,.175],[-.163,.175],[-.104,-.062],[-.04,.175],
       [.04,.175],[.104,-.062],[.163,.175],[.253,.175],[.145,-.175],
       [.062,-.175],[0,.043],[-.062,-.175],[-.145,-.175]])
-    part(group,new ShapeGeometry(w),ink).position.z = .241
-  } else if (symbol === 'shift') {
+    part(group,new ShapeGeometry(w),materials.ink).position.z = .241
+    return group
+  }
+  part(group,shell,materials.glass)
+  part(group,plate,materials.diffuser).position.set(symbol === 'shift' ? .027 : -.027,.044,.009)
+  if (symbol === 'shift') {
     const arrow = polygon([[0,.252],[.235,.006],[.112,.006],[.112,-.222],
       [-.112,-.222],[-.112,.006],[-.235,.006]])
     arrow.holes.push(polygon([[0,.184],[.13,.052],[.066,.052],[.066,-.176],
       [-.066,-.176],[-.066,.052],[-.13,.052]],new Path()))
-    part(group,new ShapeGeometry(arrow),ink).position.z = .239
+    part(group,inlay(arrow),materials.etch).position.y = -.015
   } else {
-    part(group,new RingGeometry(.166,.195,80),ink).position.z = .237
-    const tick = new RoundedBoxGeometry(.03,.16,.004,2,.002)
+    const ring = new Shape().absarc(0,0,.197,0,2*PI,false)
+    ring.holes.push(new Path().absarc(0,0,.163,0,2*PI,true))
+    part(group,inlay(ring),materials.etch)
+    const tick = new RoundedBoxGeometry(.046,.16,.023,2,.006)
     for (let i=0;i<4;i++) {
       const t = i*PI/2
-      const mark = part(group,tick,ink)
+      const mark = part(group,tick,materials.etch)
       mark.rotation.z = t
-      mark.position.set(-.178*sin(t),.178*cos(t),.24)
+      mark.position.set(-.178*sin(t),.178*cos(t),.207)
     }
   }
   return group
@@ -107,10 +121,13 @@ function keycap(shell, material, ink, symbol) {
 
 export function createModels(materials) {
   const shell = keyShell()
+  // Общий рассеиватель повторяет профиль подсветки внутри значка приложения.
+  const plate = keyShell([[.36,.079,.13],[.348,.078,.152],[.334,.08,.157],
+    [.225,.07,.159],[.128,.045,.155],[0,0,.153]])
   return {
-    w: keycap(shell,materials.porcelain,materials.ink,'w'),
+    w: keycap(shell,plate,materials,'w'),
     mouse: new Group(),
-    aim: keycap(shell,materials.glass,materials.etch,'aim'),
-    shift: keycap(shell,materials.glass,materials.etch,'shift')
+    aim: keycap(shell,plate,materials,'aim'),
+    shift: keycap(shell,plate,materials,'shift')
   }
 }

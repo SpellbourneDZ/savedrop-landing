@@ -22,8 +22,8 @@ const poses = {
   // Наклон, разворот, крен, размер в долях места на странице, глубина, фаза парения.
   w:     [-.54, .26, .36,.67,1,0],
   mouse: [-.09, .27,-.70,.42,1.3,2.4],
-  aim:   [-.52, .12,-.27,.72,.7,3.8],
-  shift: [-.48,-.33, .45,.70,.85,1.3]
+  aim:   [-.56,-.33,-.28,.72,.7,3.8],
+  shift: [-.56, .39, .36,.72,.85,1.3]
 }
 
 export function startHardware() {
@@ -43,7 +43,7 @@ export function startHardware() {
   const keyLight = {value:new Vector3()}
   const night = {value:0}
   const materials = {}
-  const finishes = ['porcelain','glass','ink','etch','edge','rubber','wheel','trim','shell','base']
+  const finishes = ['porcelain','glass','ink','etch','edge','rubber','wheel','trim','shell','base','diffuser']
   finishes.forEach((name,finish)=>{
     const glass = name==='glass'
     materials[name] = new ShaderMaterial({
