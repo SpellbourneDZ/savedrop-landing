@@ -1,8 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1129" height="853" fill="none" stroke-linecap="round">
-  <path stroke="#d7eaff" stroke-width="1.65" opacity="0.48" d="M297 118h0M341 45h0M813 639h0M75 679h0M215 622h0M831 339h0M607 298h0M828 804h0M71 141h0M810 590h0M1070 261h0M128 121h0M837 254h0M302 489h0M360 821h0M946 138h0M544 25h0M876 743h0M702 716h0M151 224h0M709 287h0"/>
-  <path stroke="#a2cdff" stroke-width="1.9" opacity="0.5" d="M850 209h0M866 270h0M98 574h0M31 32h0M990 97h0M723 287h0M570 679h0M693 156h0M1108 315h0M184 569h0M785 202h0M586 129h0M573 545h0M260 86h0M108 231h0M294 765h0M454 170h0M1083 145h0M870 194h0"/>
-  <path stroke="#fff0d6" stroke-width="1.6" opacity="0.6" d="M316 348h0M1057 756h0M1105 610h0M910 430h0M434 635h0M398 653h0"/>
+  <style>
+    g path { opacity:var(--light) }
+    @keyframes twinkle {
+      0%,100% { opacity:calc(var(--light) * .89) }
+      50% { opacity:calc(var(--light) * 1.11) }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      g path { animation:twinkle var(--timing) ease-in-out infinite }
+    }
+  </style>
+  <g stroke="#d7eaff" stroke-width="1.65" style="--light:0.48">
+    <path d="M297 118h0" style="--timing:10.38s -1.87s"/>
+    <path d="M341 45h0" style="--timing:14.72s -11.75s"/>
+    <path d="M813 639h0" style="--timing:11.78s -4.90s"/>
+    <path d="M75 679h0" style="--timing:8.84s -0.30s"/>
+    <path d="M215 622h0" style="--timing:13.18s -8.60s"/>
+    <path d="M831 339h0" style="--timing:10.24s -2.77s"/>
+    <path d="M607 298h0" style="--timing:14.58s -12.95s"/>
+    <path d="M828 804h0" style="--timing:11.64s -5.89s"/>
+    <path d="M71 141h0" style="--timing:8.70s -1.08s"/>
+    <path d="M810 590h0" style="--timing:13.04s -9.68s"/>
+    <path d="M1070 261h0" style="--timing:10.10s -3.64s"/>
+    <path d="M128 121h0" style="--timing:14.44s -14.13s"/>
+    <path d="M837 254h0" style="--timing:11.50s -6.86s"/>
+    <path d="M302 489h0" style="--timing:8.56s -1.84s"/>
+    <path d="M360 821h0" style="--timing:12.90s -10.74s"/>
+    <path d="M946 138h0" style="--timing:9.96s -4.49s"/>
+    <path d="M544 25h0" style="--timing:14.30s -0.98s"/>
+    <path d="M876 743h0" style="--timing:11.36s -7.80s"/>
+    <path d="M702 716h0" style="--timing:8.42s -2.56s"/>
+    <path d="M151 224h0" style="--timing:12.76s -11.77s"/>
+    <path d="M709 287h0" style="--timing:9.82s -5.31s"/>
+  </g>
+  <g stroke="#a2cdff" stroke-width="1.9" style="--light:0.5">
+    <path d="M850 209h0" style="--timing:14.16s -2.25s"/>
+    <path d="M866 270h0" style="--timing:11.22s -8.72s"/>
+    <path d="M98 574h0" style="--timing:8.28s -3.27s"/>
+    <path d="M31 32h0" style="--timing:12.62s -0.16s"/>
+    <path d="M990 97h0" style="--timing:9.68s -6.11s"/>
+    <path d="M723 287h0" style="--timing:14.02s -3.49s"/>
+    <path d="M570 679h0" style="--timing:11.08s -9.61s"/>
+    <path d="M693 156h0" style="--timing:8.14s -3.95s"/>
+    <path d="M1108 315h0" style="--timing:12.48s -1.29s"/>
+    <path d="M184 569h0" style="--timing:9.54s -6.88s"/>
+    <path d="M785 202h0" style="--timing:13.88s -4.71s"/>
+    <path d="M586 129h0" style="--timing:10.94s -10.47s"/>
+    <path d="M573 545h0" style="--timing:8.00s -4.60s"/>
+    <path d="M260 86h0" style="--timing:12.34s -2.38s"/>
+    <path d="M108 231h0" style="--timing:9.40s -7.63s"/>
+    <path d="M294 765h0" style="--timing:13.74s -5.90s"/>
+    <path d="M454 170h0" style="--timing:10.80s -0.51s"/>
+    <path d="M1083 145h0" style="--timing:15.14s -10.07s"/>
+    <path d="M870 194h0" style="--timing:12.20s -3.46s"/>
+  </g>
+  <g stroke="#fff0d6" stroke-width="1.6" style="--light:0.6">
+    <path d="M316 348h0" style="--timing:9.26s -8.35s"/>
+    <path d="M1057 756h0" style="--timing:13.60s -7.06s"/>
+    <path d="M1105 610h0" style="--timing:10.66s -1.46s"/>
+    <path d="M910 430h0" style="--timing:15.00s -11.33s"/>
+    <path d="M434 635h0" style="--timing:12.06s -4.50s"/>
+    <path d="M398 653h0" style="--timing:9.12s -9.04s"/>
+  </g>
   <path stroke="#c7e1ff" stroke-width="9" opacity="0.034" d="M391 78h0M832 678h0M528 470h0M593 734h0M359 190h0M1084 250h0"/>
   <path stroke="#c7e1ff" stroke-width="5" opacity="0.072" d="M391 78h0M832 678h0M528 470h0M593 734h0M359 190h0M1084 250h0"/>
-  <path stroke="#c7e1ff" stroke-width="2.1" opacity="0.8" d="M391 78h0M832 678h0M528 470h0M593 734h0M359 190h0M1084 250h0"/>
+  <g stroke="#c7e1ff" stroke-width="2.1" style="--light:0.8">
+    <path d="M391 78h0" style="--timing:13.46s -8.20s"/>
+    <path d="M832 678h0" style="--timing:10.52s -2.39s"/>
+    <path d="M528 470h0" style="--timing:14.86s -12.57s"/>
+    <path d="M593 734h0" style="--timing:11.92s -5.53s"/>
+    <path d="M359 190h0" style="--timing:8.98s -0.73s"/>
+    <path d="M1084 250h0" style="--timing:13.32s -9.32s"/>
+  </g>
 </svg>
