@@ -15,7 +15,6 @@ const icons = {
   sun: <><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></>,
   windows: <path fill="currentColor" stroke="none" d="M2 2h9.3v9.3H2zM12.7 2H22v9.3h-9.3zM2 12.7h9.3V22H2zM12.7 12.7H22V22h-9.3z"/>,
   github: <path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.55v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.47 4.47 0 0 1 1.19 3.1c0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.13v3.16c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/>,
-  down: <path d="M12 4v16m-7-7 7 7 7-7"/>,
 }
 const Icon = ({name}) => <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{icons[name]}</svg>
 
@@ -76,7 +75,7 @@ function Showcase() {
   const current = steps.find(item => item.value === step)
   return <>
     <div className="frame">
-      {steps.map(item => <img key={item.value} width="2192" height="1460" src={'/assets/'+item.value+'-1.3.1.webp'}
+      {steps.map(item => <img key={item.value} width="2192" height="1460" src={'/assets/'+item.value+'-1.3.2.webp'}
         alt={item.title} aria-hidden={item !== current} className={item===current?'selected':''}/>)}
     </div>
     <div className="guide">
@@ -97,9 +96,11 @@ const games = Array.from(gameRoot.querySelectorAll('figure'), figure => {
 })
 createRoot(gameRoot).render(<GameCarousel items={games}/>)
 
-createRoot(document.querySelector('#tour')).render(
-  <GlassButton asChild size="xl" className="tour" icon={<Icon name="down"/>} iconPosition="start">
-    <a href="#demo">Как это работает</a>
+const star = document.getElementById('star')
+const starLink = star.querySelector('a')
+createRoot(star).render(
+  <GlassButton asChild size="xl" className="star-link" icon={<Icon name="github"/>} iconPosition="start">
+    <a href={starLink.href} target={starLink.target} rel={starLink.rel}>{starLink.textContent}</a>
   </GlassButton>
 )
 

@@ -127,13 +127,13 @@ h1 span { display:block }
 .intro>p a { font-weight:600; color:var(--ink); text-decoration:underline; text-underline-offset:.16em; text-decoration-color:color-mix(in srgb,currentColor 40%,transparent) }
 .intro>p a:hover { text-decoration-color:currentColor }
 .actions { margin:32px auto 0; gap:14px; justify-content:center }
-.download-slot,#tour { display:inline-flex; align-items:center }
-.download-slot>a,#tour>* { display:inline-flex; align-items:center; justify-content:center; border-radius:100px;
+.download-slot,#star { display:inline-flex; align-items:center }
+.download-slot>a,#star>* { display:inline-flex; align-items:center; justify-content:center; border-radius:100px;
   height:58px; gap:11px; font-size:17px; line-height:1; font-weight:600; letter-spacing:-.018em; padding-inline:26px }
 .download-slot>a { color:var(--on-accent); background-color:var(--accent); box-shadow:0 8px 26px #18320526,inset 0 1px 2px #ffffff5e }
-#tour>* { background-color:#ffffff5c; color:var(--ink); --glass-tint: #f0fbff }
-#tour .tour { gap:7px; padding-left:20px }
-#tour svg { width:17px; height:17px }
+#star>* { background-color:#ffffff5c; color:var(--ink); --glass-tint: #f0fbff }
+#star .star-link { gap:10px; padding-left:23px }
+#star svg { width:20px; height:20px }
 .download svg { width:19px; height:19px }
 .meta { justify-content:center; color:var(--muted-on-sky); margin-top:17px; gap:10px; font-size:14px; line-height:20px }
 .meta i { width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.65 }
@@ -214,7 +214,7 @@ body:has(dialog[open]) { overflow:hidden }
 .legal-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:24px; font-size:15px; font-weight:600 }
 
 .games { margin-top:clamp(64px,7vw,112px); text-align:center }
-.games-lead { color:var(--text); max-width:32em; margin:22px auto 0; text-wrap:balance }
+.games-lead { position:relative; z-index:1; color:var(--text); width:min(92%,36em); margin:22px auto 0; text-wrap:balance }
 .features { margin-top:clamp(42px,4vw,72px) }
 .features h2 { text-align:center; margin-bottom:clamp(30px,4vw,52px) }
 #explore { border-radius:29px; padding:clamp(5px,.7vw,10px);
@@ -259,7 +259,7 @@ body:has(dialog[open]) { overflow:hidden }
   .scene-copy { font-size:15px; min-height:4.2em; align-items:center }
   .categories { gap:0 }
   .categories [role=radio] { padding-inline:clamp(6px,2.4vw,14px); height:38px; font-size:clamp(12px,3.5vw,14px) }
-  .games-lead { font-size:16px; margin-top:16px }
+  .games-lead { width:min(94%,36em); font-size:clamp(14px,4.15vw,16px); letter-spacing:-.015em; margin-top:16px }
 }
 @media (max-width:370px) {
   .categories [role=radio] { padding-inline:5px }
@@ -330,7 +330,7 @@ footer .brand { font-size:22px }
   .orbit .mouse { top:22%; right:0; width:19% }
   .orbit .w { left:1%; top:23% }
   .actions { margin-top:26px }
-  .download-slot>a,#tour>* { font-size:16px; height:52px; padding-inline:21px }
+  .download-slot>a,#star>* { font-size:16px; height:52px; padding-inline:21px }
   .sky { height:790px }
   .frame { border-radius:20px; padding:7px }
   .frame img { border-radius:14px }
@@ -355,7 +355,7 @@ footer .brand { font-size:22px }
   .intro>p { font-size:clamp(16px,4vw,18px); margin-top:18px; width:min(94%,365px); text-wrap:balance }
   .actions { flex-direction:column; gap:10px; margin-top:24px }
   .download-slot>a { font-size:16px; height:52px; padding-inline:23px }
-  #tour .tour { height:44px; padding-inline:19px; font-size:15px }
+  #star .star-link { height:44px; padding-inline:19px; font-size:15px }
   .meta { font-size:13px; margin-top:13px; gap:8px }
   .orbit .w { width:min(21%,86px); left:9%; top:77px }
   .orbit .mouse { width:min(26%,96px); right:8%; top:69px }
@@ -426,7 +426,7 @@ footer .brand { font-size:22px }
 .dark #bar::before { background:linear-gradient(140deg,#142440e8,#11213cc7); box-shadow:inset 0 1px 1px #ffffff38,0 6px 26px #0002 }
 .dark #menu { border-color:#ffffff30; background:#1b305a70 }
 .dark .expanded nav { background:#12213af5 }
-.dark #tour>* { background:#23395b66; --glass-tint:var(--glass-control) }
+.dark #star>* { background:#23395b66; --glass-tint:var(--glass-control) }
 .dark .download-slot>a { box-shadow:0 6px 30px #ccff571f,inset 0 1px 2px #ffffff59 }
 .dark .frame { background:linear-gradient(145deg,#abcfff55,#90b8ff15 50%,#85a5df42);
   box-shadow:inset 0 1px 1px #ffffff7d,0 30px 70px -18px #0009 }

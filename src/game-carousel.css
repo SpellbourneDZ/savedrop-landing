@@ -1,13 +1,20 @@
 .games { overflow: clip }
-.games h2, .games-lead { padding-inline: 5% }
+.games h2 { padding-inline: 5% }
 #game-carousel {
   --stage-height: clamp(412px, 56vw, 612px);
   --card-height: calc(var(--stage-height) * .59);
+  --card-inset: calc((var(--stage-height) - var(--card-height)) / 2);
+  --title-size: clamp(18px, 1.65vw, 24px);
+  /* The canvas needs headroom for the curved cards at either edge. */
+  margin-top: calc(clamp(48px, 4vw, 62px) - var(--card-inset));
   width: 100%;
 }
 .game-stage { height: var(--stage-height); position: relative; isolation: isolate }
 .game-stage > :focus-visible { outline: 2px solid var(--link); outline-offset: -3px }
-.game-stage .flex-carousel__title { font-family: inherit; font-weight: 600 }
+.game-stage .flex-carousel__title, .game-posters figcaption, .game-controls h3 {
+  font: 600 var(--title-size)/1.25 Medeo, Arial, sans-serif;
+  letter-spacing: -.025em;
+}
 .game-stage .flex-carousel__count { display: none }
 
 /* Native scroll snap for reduced motion, disabled WebGL and the static HTML. */
@@ -30,11 +37,11 @@
   height: var(--card-height);
   border-radius: 12px;
 }
-.game-posters { height: var(--stage-height); padding-block: calc(var(--stage-height) * .205) 0 }
-.game-posters figcaption { margin-top: 22px; text-align: center; font-size: 15px; font-weight: 600 }
+.game-posters { height: var(--stage-height); padding-block: var(--card-inset) 0 }
+.game-posters figcaption { margin-top: 22px; text-align: center }
 .game-controls {
   position: absolute;
-  top: calc(79.5% + 12px);
+  top: calc(var(--card-inset) + var(--card-height) + 12px);
   width: 100%;
   display: flex;
   justify-content: center;
@@ -43,11 +50,8 @@
   padding-inline: 10px;
 }
 .game-controls h3 {
-  font-size: 15px;
-  line-height: 1.35;
-  letter-spacing: 0;
   text-align: center;
-  min-width: min(50vw, 210px);
+  min-width: min(50vw, 280px);
 }
 .game-controls .game-arrow {
   width: 40px;
@@ -60,7 +64,10 @@
 }
 .game-arrow svg { width: 20px; height: 20px }
 @media (max-width: 610px) {
-  #game-carousel { --stage-height: clamp(344px, 94vw, 412px) }
+  #game-carousel {
+    --stage-height: clamp(344px, 94vw, 412px);
+    margin-top: calc(66px - var(--card-inset));
+  }
 }
 .game-posters { scroll-snap-type: x mandatory }
 @media (prefers-reduced-motion: reduce) {
