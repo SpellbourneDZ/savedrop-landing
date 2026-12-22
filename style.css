@@ -82,10 +82,12 @@ nav a,.policies a { transition:opacity .18s ease }
 
 .opening { position:relative; isolation:isolate; overflow:clip }
 .sky { position:absolute; top:0; width:100%; height:clamp(900px,73vw,1250px); z-index:-2; background:var(--page); overflow:hidden }
-.sky img,.horizon { width:100%; height:100%; object-fit:fill; object-position:50% 50% }
+.sky img,.horizon { position:absolute; inset:0; width:100%; height:100% }
+:root:not(.dark) .night, .dark .day { opacity:0 }
 .sky::after { content:''; position:absolute; inset:0;
-  background:linear-gradient(180deg,#c7e9ffad 0%,#d1efff73 46%,#f7faff2b 61%,#fff0 72%,white 100%)
+  background:linear-gradient(#c7e9ff80,#d1efff4d 46%,transparent 72%,var(--page))
 }
+.dark .sky::after { background:linear-gradient(transparent 72%,var(--page)) }
 .intro { text-align:center; position:relative; padding:clamp(146px,11.8vw,202px) 20px clamp(54px,4.7vw,80px) }
 h1 { font-size:clamp(68px,6.6vw,108px); letter-spacing:-.063em; line-height:.99 }
 h1 span { display:block }
@@ -221,8 +223,12 @@ details p:last-child { padding-bottom:28px }
 details a { text-decoration:underline; text-underline-offset:3px; color:var(--link) }
 details[open] p { animation: appear .25s var(--ease-out) }
 .closing { position:relative; isolation:isolate; background:var(--page); overflow:clip }
-.horizon { position:absolute; inset:0; z-index:-2; object-fit:cover; object-position:50% 87%; mask-image:linear-gradient(transparent,#000 22%) }
-.closing::before { content:''; position:absolute; inset:0; background:linear-gradient(var(--page),#d5eaff85 60%,#def0ff80); z-index:-1 }
+.horizon { z-index:-2; object-fit:cover; object-position:50% 45%; mask-image:linear-gradient(transparent,#000 32%) }
+.closing::before { content:''; position:absolute; inset:0; background:linear-gradient(transparent 55%,#fff3); z-index:-1 }
+.dark .closing::before {
+  background:radial-gradient(ellipse 32% 21% at 50% 63%,#031532a6,transparent),
+    linear-gradient(transparent 66%,#020b244d)
+}
 .farewell { text-align:center; padding:90px 20px 110px }
 .badge { margin:auto auto 22px; transform:rotate(-8deg) }
 .farewell h2 { margin-bottom:30px }
@@ -311,9 +317,12 @@ footer .brand { font-size:22px }
   .orbit .mouse { width:min(26%,96px); right:8%; top:69px }
   .orbit .aim { width:clamp(62px,17vw,95px); left:-4%; top:64% }
   .orbit .shift { width:clamp(60px,16vw,86px); right:-3%; top:69% }
-  .sky { height:740px }
-  .sky img { width:128%; max-width:none; margin-left:-14% }
-  .sky::after { background:linear-gradient(#c7e9ffad,#d1efff6e 55%,#fff0 72%,white 100%) }
+  .sky { height:680px; background:linear-gradient(#56a6ff,#9ce4ff 75%,var(--page)) }
+  .sky img { top:154px; height:526px; width:129%; max-width:none; margin-left:-14.5%;
+    mask-image:linear-gradient(transparent,#000 24%) }
+  .dark .sky { background:linear-gradient(#001026,#063869) }
+  .dark .sky img { top:72px; height:608px; width:122%; margin-left:-11% }
+  .dark .sky::after { background:linear-gradient(transparent 42%,#04163370 73%,var(--page)) }
   #demo { width:94% }
   .frame { border-radius:15px; padding:5px }
   .frame img { border-radius:10px }
@@ -331,7 +340,8 @@ footer .brand { font-size:22px }
   .choices [data-glass-accordion-item] { padding-inline:16px }
   summary { font-size:18px; gap:14px }
   .farewell { padding:66px 18px 85px }
-  .horizon { object-fit:fill; width:145%; max-width:none; left:-22.5% }
+  .horizon.night { object-position:72% 50%; top:-17%; mask-image:linear-gradient(transparent 17%,#000 34%,#000 88%,transparent) }
+  .dark .closing::before { background:linear-gradient(transparent 22%,#0416338c 49%,transparent 78%) }
   .badge { width:58px }
   .farewell p { font-size:14px }
   .policies { display:grid; gap:16px }
@@ -348,23 +358,25 @@ footer .brand { font-size:22px }
   .orbit .aim { left:-7% }
   .orbit .shift { right:-6% }
 }
-/* Ночное освещение той же сцены. */
-.dark .sky img,.dark .horizon { filter:saturate(.78) contrast(1.45) brightness(.53) }
-.dark .sky::after {
-  background:linear-gradient(#091326df,#0d1e4873 48%,#16295642 65%,var(--page) 99%),
-    radial-gradient(ellipse at 50% 30%,#24396b55,transparent 65%)
+/* Мягкий переход от центра переключателя до дальнего угла экрана. */
+::view-transition-old(root),::view-transition-new(root) {
+  animation:none;
+  mix-blend-mode:normal;
 }
-.dark .sky::before {
-  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:
-    radial-gradient(1.4px 1.4px at 15% 23%,#ffffffa8,transparent) 0 0/193px 137px,
-    radial-gradient(1px 1px at 79% 71%,#e0f7ffcc,transparent) 0 0/157px 177px,
-    radial-gradient(1.9px 1.9px at 32% 54%,#b1ebffd9,transparent) 0 0/359px 313px,
-    radial-gradient(1px 1px at 26% 43%,#ffffff9c,transparent) 0 0/109px 113px;
-  mask-image:linear-gradient(#000 12%,transparent 62%)
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-new(root) {
+    mask-image:radial-gradient(circle closest-side,#000 72%,transparent 100%);
+    mask-repeat:no-repeat;
+    animation:reveal-theme .78s cubic-bezier(.33,0,.2,1) both;
+  }
+  @keyframes reveal-theme {
+    from { mask-size:0 0; mask-position:var(--origin-x) var(--origin-y) }
+    to {
+      mask-size:var(--reveal-size) var(--reveal-size);
+      mask-position:calc(var(--origin-x) - var(--reveal-size)/2) calc(var(--origin-y) - var(--reveal-size)/2);
+    }
+  }
 }
-.dark .horizon { filter:saturate(1.05) contrast(1.3) brightness(.66) }
-.dark .closing::before { background:linear-gradient(var(--page),#101e4980 64%,#0b1c42a3) }
 .dark .piece img { filter:brightness(.91) drop-shadow(0 16px 27px #04112855) }
 .dark #bar::before { background:linear-gradient(140deg,#142440e8,#11213cc7); box-shadow:inset 0 1px 1px #ffffff38,0 6px 26px #0002 }
 .dark #menu,.dark .up { border-color:#ffffff30; background:#1b305a70 }

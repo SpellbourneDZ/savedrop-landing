@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
 import { GlassButton } from './components/liquid-glass/glass-button'
 import { GlassTabs } from './components/liquid-glass/glass-tabs'
 import { GlassAccordion, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from './components/liquid-glass/glass-accordion'
@@ -23,12 +24,28 @@ const Icon = ({name}) => <svg width="22" height="22" aria-hidden="true" viewBox=
 function ThemeSwitch() {
   const [dark, setDark] = useState(document.documentElement.classList.contains('dark'))
   const label = dark ? 'Включить светлую тему' : 'Включить тёмную тему'
-  function toggle() {
+  function toggle(event) {
     const next = !dark
-    document.documentElement.classList.toggle('dark', next)
-    document.querySelector('meta[name="theme-color"]').content = next ? '#091326' : '#a9d8ff'
-    try { localStorage.setItem('savedrop-theme', next ? 'dark' : 'light') } catch {}
-    setDark(next)
+    const root = document.documentElement
+    const apply = () => {
+      root.classList.toggle('dark', next)
+      document.querySelector('meta[name="theme-color"]').content = next ? '#091326' : '#a9d8ff'
+      try { localStorage.setItem('savedrop-theme', next ? 'dark' : 'light') } catch {}
+      flushSync(() => setDark(next))
+    }
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply()
+      return
+    }
+    const box = event.currentTarget.getBoundingClientRect()
+    const x = box.left + box.width / 2
+    const y = box.top + box.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y))
+    root.style.setProperty('--origin-x', x + 'px')
+    root.style.setProperty('--origin-y', y + 'px')
+    // Непрозрачная часть маски должна дойти до самого дальнего угла.
+    root.style.setProperty('--reveal-size', Math.ceil(radius * 2 / .72) + 'px')
+    document.startViewTransition(apply)
   }
   return <GlassButton aria-label={label} title={label} onClick={toggle} tempo="quick">
     <Icon key={dark ? 'sun' : 'moon'} name={dark ? 'sun' : 'moon'}/>
