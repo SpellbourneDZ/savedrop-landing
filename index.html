@@ -7,7 +7,7 @@
   <meta name="description" content="Переноси настройки THE FINALS и ARC Raiders на другой ПК по коду или через ZIP. Сохрани графику компьютера и верни прежние настройки после игры.">
   <meta name="theme-color" content="#a9d8ff">
   <script>
-    document.documentElement.classList.add('dynamic-sky')
+    document.documentElement.classList.add('dynamic-sky','dynamic-models')
     // Устанавливаем тему до первой отрисовки страницы.
     let preference
     try { preference = localStorage.getItem('savedrop-theme') } catch {}
@@ -40,13 +40,13 @@
       <div class="sky" aria-hidden="true"><div class="still"></div></div>
       <section class="intro" aria-labelledby="headline">
         <div class="orbit" aria-hidden="true" data-glass-skip>
-          <div class="piece w"><img src="/assets/w.webp" width="627" height="627" alt=""></div>
-          <div class="piece mouse"><img src="/assets/mouse.webp" width="627" height="627" alt=""></div>
-          <div class="piece aim"><img src="/assets/aim.webp" width="627" height="627" alt=""></div>
-          <div class="piece shift"><img src="/assets/shift.webp" width="627" height="627" alt=""></div>
+          <div class="piece w"></div>
+          <div class="piece mouse"></div>
+          <div class="piece aim"></div>
+          <div class="piece shift"></div>
         </div>
-        <h1 id="headline"><span>Твои настройки.</span> <span>На любом ПК.</span></h1>
-        <p>Переноси настройки <b>THE&nbsp;FINALS</b> и <b>ARC&nbsp;Raiders</b> с&nbsp;домашнего компьютера в&nbsp;клуб по&nbsp;коду или через&nbsp;ZIP.</p>
+        <h1 id="headline"><span>Твои настройки</span> <span>На любом ПК</span></h1>
+        <p>Переноси настройки <b>THE&nbsp;FINALS</b> и <b>ARC&nbsp;Raiders</b> с&nbsp;домашнего компьютера в&nbsp;клуб по&nbsp;коду или через&nbsp;ZIP</p>
         <div class="actions">
           <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.0.0/SaveDrop.exe">Скачать для Windows</a></span>
           <span id="tour"><a href="#demo">Как это работает</a></span>
@@ -56,51 +56,51 @@
       <section id="demo" aria-label="Как работает SaveDrop">
         <div id="showcase">
           <div class="frame"><img src="/assets/save.webp" alt="Окно SaveDrop с выбором игр" width="1712" height="1328"></div>
-          <noscript>Закрой игры и сохрани настройки по коду или в ZIP. На другом ПК открой копию и примени её. После игры нажми «Вернуть прежние настройки».</noscript>
+          <noscript>Закрой игры и сохрани настройки по коду или в ZIP. На другом ПК открой копию и примени её. После игры нажми «Вернуть прежние настройки»</noscript>
         </div>
       </section>
     </div>
     <section class="features wrap" id="settings">
       <h2 class="enter">Что переносится<span>?</span></h2>
       <div id="explore" class="enter">
-        <p>Клавиши и кнопки мыши, чувствительность, прицел, звук и интерфейс. Графику можно оставить местной. Настройки геймпада остаются на своём ПК.</p>
+        <p>Клавиши и кнопки мыши, чувствительность, прицел, звук и интерфейс. Графику можно оставить местной. Настройки геймпада остаются на своём ПК</p>
       </div>
     </section>
     <section class="questions wrap enter" id="faq">
-      <h2>Частые<br> вопросы<span>.</span></h2>
+      <h2>Частые<br> вопросы</h2>
       <div class="answers">
         <details>
           <summary>Как запустить SaveDrop?</summary>
-          <p>Нажми «Скачать для Windows» вверху страницы и открой SaveDrop.exe (65 МБ). Файл пока без цифровой подписи. Проверить его контрольную сумму SHA-256 можно на <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.0.0">странице выпуска на GitHub</a>.</p>
+          <p>Нажми «Скачать для Windows» вверху страницы и открой SaveDrop.exe (65 МБ). Файл пока без цифровой подписи. Проверить его контрольную сумму SHA-256 можно на <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.0.0">странице выпуска на GitHub</a></p>
         </details>
         <details>
           <summary>Нужна ли установка в клубе?</summary>
-          <p>SaveDrop запускается из одного файла на Windows 10 и 11 x64. Уточни, разрешает ли клуб запуск своих программ и запись в папки настроек игр.</p>
+          <p>SaveDrop запускается из одного файла на Windows 10 и 11 x64. Уточни, разрешает ли клуб запуск своих программ и запись в папки настроек игр</p>
         </details>
         <details>
           <summary>Нужно ли регистрироваться?</summary>
-          <p>Нет. Придумай отдельную фразу от 8 до 64 символов и введи её в программе на обоих ПК. Не используй пароль от других сервисов. Любой, кто знает код, может загрузить или заменить архив.</p>
+          <p>Нет. Придумай отдельную фразу от 8 до 64 символов и введи её в программе на обоих ПК. Не используй пароль от других сервисов. Любой, кто знает код, может загрузить или заменить архив</p>
         </details>
         <details>
           <summary>Что будет, если сохранить по тому же коду?</summary>
-          <p>После подтверждения новый архив целиком заменит предыдущий. Если хочешь перенести обе игры, каждый раз выбирай обе. По коду откроется последняя успешно сохранённая копия. Предыдущие зашифрованные версии остаются в истории закрытого репозитория GitHub.</p>
+          <p>После подтверждения новый архив целиком заменит предыдущий. Если хочешь перенести обе игры, каждый раз выбирай обе. По коду откроется последняя успешно сохранённая копия. Предыдущие зашифрованные версии остаются в истории закрытого репозитория GitHub</p>
         </details>
         <details>
           <summary>Можно обойтись без облака?</summary>
-          <p>Да. Выбери «Сохранить в ZIP», перенеси архив на другой компьютер и открой его на вкладке «Загрузить настройки». Для этого не нужны интернет и код.</p>
+          <p>Да. Выбери «Сохранить в ZIP», перенеси архив на другой компьютер и открой его на вкладке «Загрузить настройки». Для этого не нужны интернет и код</p>
         </details>
         <details id="signing">
           <summary>Как проверить подпись программы?</summary>
-          <p>Версия 1.0.0 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.0.0">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT.</p>
-          <p>За код, проверку изменений и одобрение запросов на подпись отвечает <a href="https://github.com/SpellbourneDZ">SpellbourneDZ</a>. Для подписи допускаются только сборки из открытого репозитория клиента, созданные в GitHub Actions. Каждый запрос требует ручного одобрения.</p>
-          <p>Подали заявку на подпись будущих выпусков через <a href="https://signpath.io/">SignPath.io</a> по бесплатной программе <a href="https://signpath.org/">SignPath Foundation</a>. Участие пока не подтверждено. <a href="#privacy">Как обрабатываются данные</a>.</p>
+          <p>Версия 1.0.0 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.0.0">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT</p>
+          <p>За код, проверку изменений и одобрение запросов на подпись отвечает <a href="https://github.com/SpellbourneDZ">SpellbourneDZ</a>. Для подписи допускаются только сборки из открытого репозитория клиента, созданные в GitHub Actions. Каждый запрос требует ручного одобрения</p>
+          <p>Подали заявку на подпись будущих выпусков через <a href="https://signpath.io/">SignPath.io</a> по бесплатной программе <a href="https://signpath.org/">SignPath Foundation</a>. Участие пока не подтверждено. <a href="#privacy">Как обрабатываются данные</a></p>
         </details>
         <details id="privacy">
           <summary>Конфиденциальность и хранение данных</summary>
-          <p>Перенос через ZIP работает локально. SaveDrop читает файлы настроек игр и проверяет, закрыты ли игры. Перед заменой программа сохраняет оригиналы на этом ПК. Архив ZIP и резервные копии на диске не зашифрованы.</p>
-          <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК.</p>
-          <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена.</p>
-          <p>Сайт размещён на Layero, а файлы выпусков загружаются с GitHub. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</p>
+          <p>Перенос через ZIP работает локально. SaveDrop читает файлы настроек игр и проверяет, закрыты ли игры. Перед заменой программа сохраняет оригиналы на этом ПК. Архив ZIP и резервные копии на диске не зашифрованы</p>
+          <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК</p>
+          <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена</p>
+          <p>Сайт размещён на Layero, а файлы выпусков загружаются с GitHub. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></p>
         </details>
       </div>
     </section>
@@ -110,9 +110,9 @@
     <section class="farewell" aria-label="Скачать программу">
       <div class="enter">
         <img src="/assets/logo.svg" width="72" height="72" alt="" class="badge">
-        <h2>Играй как дома.</h2>
+        <h2>Играй как дома</h2>
         <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.0.0/SaveDrop.exe">Скачать для Windows</a></span>
-        <p>Бесплатно, без установки и регистрации.</p>
+        <p>Бесплатно, без установки и регистрации</p>
       </div>
     </section>
     <footer class="wrap">

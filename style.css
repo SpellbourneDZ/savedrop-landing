@@ -110,12 +110,13 @@ h1 span { display:block }
 .meta i { width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.65 }
 
 .orbit { position:absolute; inset:0; margin:auto; width:min(100%,1720px); pointer-events:none; z-index:-1 }
-.piece { position:absolute; transition:transform .6s var(--ease-out) }
-.piece img { width:100%; height:auto; filter: drop-shadow(0 18px 18px #204a8c21) }
-.w { width:15%; top:26%; left:7.5% }
-.piece.aim { width:11%; top:64%; left:16.5% }
-.mouse { width:20%; top:23%; right:4.7% }
-.shift { width:9%; top:69%; right:18% }
+.hardware { position:absolute; inset:0; width:100%; height:100% }
+.piece { position:absolute; aspect-ratio:1 }
+:root:not(.dynamic-models) .piece::before { content:''; display:block; height:100%; background:var(--sprite) center / contain no-repeat; filter:drop-shadow(0 18px 18px #204a8c21) }
+.w { width:15%; top:26%; left:7.5%; --sprite:url(/assets/w.webp) }
+.piece.aim { width:11%; top:64%; left:min(16.5%,38.5% - 272px); --sprite:url(/assets/aim.webp) }
+.mouse { width:20%; top:23%; right:4%; --sprite:url(/assets/mouse.webp) }
+.shift { width:9%; top:69%; right:min(18%,40.5% - 272px); --sprite:url(/assets/shift.webp) }
 @media (prefers-reduced-motion:no-preference) {
   @keyframes appear { from { opacity:0; transform:translateY(22px) } to { opacity:1; transform:none } }
   @keyframes lift { from {opacity:0; transform: translateY(60px) scale(.96)} to {opacity:1;transform:none} }
@@ -126,10 +127,11 @@ h1 span { display:block }
   .actions { animation-delay:210ms }
   .meta { animation-delay:280ms }
   #showcase { animation:lift .9s var(--ease-out) .34s backwards }
-  .piece img { animation:drift 5s ease-in-out infinite alternate, lift .95s var(--ease-out) backwards }
-  .piece.aim img { animation-delay:-2.2s,.12s; animation-direction:alternate-reverse,normal }
-  .mouse img { animation-delay:-4s,.06s }
-  .shift img { animation-delay:-1s,.18s; animation-duration:4s,.95s }
+  .hardware { animation:lift .9s var(--ease-out) backwards }
+  .piece::before { animation:drift 5s ease-in-out infinite alternate, lift .95s var(--ease-out) backwards }
+  .piece.aim::before { animation-delay:-2.2s,.12s; animation-direction:alternate-reverse,normal }
+  .mouse::before { animation-delay:-4s,.06s }
+  .shift::before { animation-delay:-1s,.18s; animation-duration:4s,.95s }
 }
 
 #demo { text-align:center; width:min(92%,900px); margin:auto; scroll-margin-top:0 }
@@ -253,8 +255,6 @@ footer .brand { font-size:22px }
   .wrap { width:91% }
   .orbit .w { left:3% }
   .orbit .mouse { right:2% }
-  .orbit .aim { left:10% }
-  .orbit .shift { right:10% }
   .intro>p { max-width:25em }
   #explore { gap:3%; grid-template-columns: .88fr 1.12fr }
   .questions { grid-template-columns:32% 64%; gap:4% }
@@ -279,8 +279,8 @@ footer .brand { font-size:22px }
   h1 { font-size:clamp(48px,8.1vw,68px) }
   .intro { padding-top:145px }
   .intro>p { max-width:23em; font-size:17px }
-  .orbit .aim { left:2%; top:66% }
-  .orbit .shift { right:3%; top:68%; width:11% }
+  .orbit .aim { left:clamp(0px,38% - 232px,4%); top:66% }
+  .orbit .shift { right:clamp(0px,38% - 232px,4%); top:68%; width:11% }
   .orbit .mouse { top:22%; right:0; width:19% }
   .orbit .w { left:1%; top:23% }
   .actions { margin-top:26px }
@@ -319,8 +319,9 @@ footer .brand { font-size:22px }
   .meta { font-size:13px; margin-top:13px; gap:8px }
   .orbit .w { width:min(21%,86px); left:9%; top:77px }
   .orbit .mouse { width:min(26%,96px); right:8%; top:69px }
-  .orbit .aim { width:clamp(62px,17vw,95px); left:-4%; top:64% }
-  .orbit .shift { width:clamp(60px,16vw,86px); right:-3%; top:69% }
+  .orbit .aim,.orbit .shift { width:clamp(34px,50% - 130px,86px) }
+  .orbit .aim { left:clamp(0px,25% - 95px,6%); top:64% }
+  .orbit .shift { right:clamp(0px,25% - 95px,6%); top:69% }
   .sky { height:680px }
   .sky .still { top:154px; height:526px; width:129%; margin-left:-14.5%;
     mask-image:linear-gradient(transparent,#000 24%) }
@@ -358,8 +359,6 @@ footer .brand { font-size:22px }
   #bar { width:96% }
   .brand { font-size:20px }
   .choices .choice { font-size:15px }
-  .orbit .aim { left:-7% }
-  .orbit .shift { right:-6% }
 }
 .atmosphere { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
 @media (prefers-reduced-motion:no-preference) {
@@ -388,7 +387,7 @@ footer .brand { font-size:22px }
     }
   }
 }
-.dark .piece img { filter:brightness(.91) drop-shadow(0 16px 27px #04112855) }
+.dark:not(.dynamic-models) .piece::before { filter:brightness(.91) drop-shadow(0 16px 27px #04112855) }
 .dark #bar::before { background:linear-gradient(140deg,#142440e8,#11213cc7); box-shadow:inset 0 1px 1px #ffffff38,0 6px 26px #0002 }
 .dark #menu,.dark .up { border-color:#ffffff30; background:#1b305a70 }
 .dark .expanded nav { background:#12213af5 }
