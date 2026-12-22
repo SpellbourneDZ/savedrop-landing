@@ -39,7 +39,8 @@ header, footer, nav, .brand, .status, .actions, .platform, .cta { display: flex;
 header, footer { justify-content: space-between; font-size: 16px; height: 96px; color: #c6c8cd }
 .brand { gap: 11px; color: white; font-size: 26px; letter-spacing: -.05em; font-weight: 700 }
 nav { gap: clamp(24px, 3.5vw, 56px) }
-nav a:hover, footer a:hover, summary:hover { color: var(--mint) }
+nav a:hover, footer a:hover, summary:hover, .status:hover { color: var(--mint) }
+details a { text-decoration: underline; text-underline-offset: 3px; color: var(--mint) }
 .status { gap: 10px; font-size: 15px }
 .status::before { content: ""; height: 7px; width: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #79f2cb99 }
 
@@ -146,10 +147,14 @@ footer .brand { font-size: 21px }
   footer { height: 84px }
   dialog { width: min(96vw, calc(125dvh - 145px)) }
 }
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .actions { gap: 12px }
   .cta { font-size: 15px; padding: 14px 12px; gap: 6px }
   .platform { font-size: 13px }
+}
+@media (max-width: 390px) {
+  .actions { flex-direction: column; align-items: flex-start }
+  .cta { padding: 15px 20px; font-size: 16px; gap: 12px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
