@@ -85,16 +85,16 @@ void main() {
   moonlight += vec3(.07,.22,.31)*max(-n.x,0.)+vec3(.22,.08,.23)*max(n.x,0.);
   vec3 col = mix(ivory,moonlight,night);
   col += highlights*.13 + vec3(.13,.21,.29)*edge+grain*.017;
-  col += .05*vLocal.z;
+  // Координаты мыши квантизованы, высоту в локальном пространстве используем только для клавиш.
+  if (finish<4) col += .05*vLocal.z;
   col = min(col,.87)+.13*(1.-exp(-max(col-.87,0.)/.13));
   if (finish==2) col = vec3(.076,.097,.18)+highlights*.05;  // буква
   if (finish==3) col = vec3(.026,.126,.112)+highlights*.08; // знаки
   if (finish==4) col = vec3(.11,.13,.19)+.13*key;           // стыки
   if (finish==5) col = vec3(.075,.085,.12)+.08*sky;        // подошва
-  if (finish==6) {
-    col = mix(vec3(.025,.55,.42),vec3(.46,1.,.82),.25+.75*key);
-    col += highlights*.42+vec3(.13,.25,.23)*edge+vec3(.02,.16,.12)*night;
-  }
-  if (finish==7) col *= .89+.06*sky;
+  if (finish==6) col = vec3(.10,.12,.17)+.14*key+.07*sky+.13*highlights; // колёсико
+  if (finish==7) col = col*.76+.22*highlights; // боковые кнопки
+  if (finish==8) col = mix(col,vec3(.96,.975,1.),.12+.10*night); // белый пластик
+  if (finish==9) col *= .68+.08*sky;
   gl_FragColor = vec4(col,1.);
 }

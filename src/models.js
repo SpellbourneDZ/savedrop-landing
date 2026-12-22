@@ -3,9 +3,24 @@ import {
   Shape, ShapeGeometry
 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import mouseUrl from './assets/mouse.glb?url'
 
-const { PI, sin, cos, sqrt, abs, max, min, asin } = Math
-const tau = PI * 2
+const { PI, sin, cos, max, min } = Math
+
+// Computer mouse, zhe_kan (CC BY 4.0). Условия и изменения в /mouse-license.txt
+export async function loadMouse(materials) {
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  const { scene } = await loader.loadAsync(mouseUrl)
+  scene.traverse(part => {
+    if (!part.isMesh) return
+    const original = part.material
+    part.material = materials[original.name] ?? materials.shell
+    original.dispose()
+  })
+  return scene
+}
 
 // Общая сетка для поверхностей, построенных по поперечным сечениям.
 function surface(columns, rows, point, closed = false) {
@@ -90,108 +105,11 @@ function keycap(shell, material, ink, symbol) {
   return group
 }
 
-// Продольный профиль мыши: отрицательные значения t соответствуют задней части.
-function profile(t) {
-  const w = .612 * max(0,1 - abs(t)**(t>0 ? 3.35 : 2.45))**.45
-    * (1-.107*Math.exp(-((t-.05)**2)/.115))
-  const top = .38-.245*(t+.24)**2-.25*max(-t,0)**5+.07*max(t,0)**8
-  const shoulder = top - (.23-.084*t)*min(1,w*2.7)
-  const bottom = -.357 + .07*t**8
-  return {w,top,shoulder,bottom}
-}
-
-function mouse(materials) {
-  const {porcelain, seam, rubber, mint, grip} = materials
-  const group = new Group()
-  const length = 1.17
-  const split = .034
-  // Плавно сводим концы оболочки и оставляем вырез под ролик.
-  function cover(u,t,side,inside) {
-    const {w,top,shoulder} = profile(t)
-    const slot = .007 + .104*sqrt(max(0,1-((t-.502)/.211)**8))
-    const start = side ? asin(min(.99,slot/max(w,.0001))) : -PI/2
-    const phi = start + (PI/2-start)*u
-    const x = w*sin(phi)
-    const lip = inside ? .018 : .009*max(0,1-min(abs(t-split)*length,side ? x-slot : 1)/.016)**2
-    const z = shoulder+(top-shoulder)*cos(phi) - lip
-    return [(side || 1)*x, t*length,z]
-  }
-  const across = u => .5-.5*cos(PI*u)
-  function panel(t0,t1,side,inside=false) {
-    const geo = surface(side ? 32 : 56,side ? 88 : 56,(u,v)=>{
-      const t = t0+(t1-t0)*across(v)
-      return cover(across(side<0 ? 1-u : u),t,side,inside)
-    })
-    part(group,geo,inside ? seam : porcelain)
-  }
-  panel(-1,1,0,true)
-  panel(-1,split-.006,0)
-  for(const side of [-1,1]) {
-    panel(split+.006,1,side)
-    // Панель хвата со слегка подогнутым нижним краем.
-    const wall = surface(32,96,(u,v)=>{
-      const t = -cos(PI*v)
-      const {w,shoulder,bottom} = profile(t)
-      const f = side>0 ? u : 1-u
-      const a = f*PI/2
-      const x = w*(.88+.12*cos(a)-.085*f**5)
-      const z = shoulder-.009-(shoulder-bottom-.009)*sin(a)
-      return [side*x,t*length,z]
-    })
-    part(group,wall,grip)
-    const inset = surface(3,96,(u,v)=>{
-      const t = -cos(PI*v)
-      const {w,shoulder} = profile(t)
-      return [side*w*.997,t*length,shoulder-(side>0 ? u : 1-u)*.036]
-    })
-    part(group,inset,seam)
-  }
-  const sole = surface(10,80,(u,v)=>{
-    const t = -cos(v*PI)
-    const {w,bottom} = profile(t)
-    return [(1-2*u)*w*.795,t*length,bottom+.004]
-  })
-  part(group,sole,rubber)
-
-  // Отдельные кнопки повторяют наклон боковины.
-  for (const t of [-.125,.144]) {
-    const {w,shoulder} = profile(t)
-    const angle = Math.atan2(profile(t+.12).w-profile(t-.12).w,length*.24)
-    for (const rim of [true,false]) {
-      const geo = rim ? new RoundedBoxGeometry(.078,.316,.149,4,.038)
-                      : new RoundedBoxGeometry(.091,.296,.126,4,.045)
-      const key = part(group,geo,rim ? seam : porcelain)
-      key.position.set(w+(rim ? -.026 : -.005),t*length,shoulder-.122)
-      key.rotation.set(-.044,.086,-angle)
-    }
-  }
-
-  // Рельеф протектора задаётся радиусом, он остаётся видимым при поворотах.
-  const wheel = new Group()
-  group.add(wheel)
-  wheel.position.set(0,.502*length,.145)
-  const tread = surface(48*6,14,(u,v)=>{
-    const a = u*tau
-    const r = .222-.005*(.5+.5*cos(a*48))-.018*abs(2*v-1)**6
-    return [v*.164-.082,r*cos(a),r*sin(a)]
-  },true)
-  part(wheel,tread,mint)
-  for(const side of [-1,1]) {
-    const hub = surface(64,5,(u,v)=>{
-      const a = u*tau
-      const r = .204*(side>0 ? 1-v : v)
-      return [side*.082,r*cos(a),r*sin(a)]
-    },true)
-    part(wheel,hub,mint)
-  }
-  return group
-}
-
 export function createModels(materials) {
   const shell = keyShell()
   return {
     w: keycap(shell,materials.porcelain,materials.ink,'w'),
-    mouse: mouse(materials),
+    mouse: new Group(),
     aim: keycap(shell,materials.glass,materials.etch,'aim'),
     shift: keycap(shell,materials.glass,materials.etch,'shift')
   }

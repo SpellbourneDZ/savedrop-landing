@@ -3,7 +3,7 @@ import {
   ShaderMaterial, Vector3, WebGLRenderer
 } from 'three'
 import fragmentShader from './hardware.frag?raw'
-import { createModels } from './models.js'
+import { createModels, loadMouse } from './models.js'
 
 const vertexShader = `
   varying vec3 vNormalView;
@@ -21,7 +21,7 @@ const vertexShader = `
 const poses = {
   // Наклон, разворот, крен, размер в долях места на странице, глубина, фаза парения.
   w:     [-.54, .26, .36,.67,1,0],
-  mouse: [-.40,-.66,-.76,.44,1.3,2.4],
+  mouse: [-.09, .27,-.70,.42,1.3,2.4],
   aim:   [-.52, .12,-.27,.72,.7,3.8],
   shift: [-.48,-.33, .45,.70,.85,1.3]
 }
@@ -34,7 +34,7 @@ export function startHardware() {
   const canvas = document.createElement('canvas')
   canvas.className = 'hardware'
   const context = canvas.getContext('webgl2',{alpha:true,antialias:true})
-  const fallback = () => root.classList.remove('dynamic-models')
+  const fallback = () => root.classList.remove('dynamic-models','dynamic-mouse')
   if (!context) return fallback()
   const renderer = new WebGLRenderer({canvas,context,alpha:true,antialias:true})
   const scene = new Scene()
@@ -43,7 +43,7 @@ export function startHardware() {
   const keyLight = {value:new Vector3()}
   const night = {value:0}
   const materials = {}
-  const finishes = ['porcelain','glass','ink','etch','seam','rubber','mint','grip']
+  const finishes = ['porcelain','glass','ink','etch','edge','rubber','wheel','trim','shell','base']
   finishes.forEach((name,finish)=>{
     const glass = name==='glass'
     materials[name] = new ShaderMaterial({
@@ -139,6 +139,12 @@ export function startHardware() {
     sync()
   }
   const resize = new ResizeObserver(layout)
+  loadMouse(materials).then(mouse => {
+    if (stopped) return
+    objects.mouse.add(mouse)
+    root.classList.add('dynamic-mouse')
+    sync()
+  }).catch(error => console.warn('Не удалось загрузить модель мыши', error))
   resize.observe(orbit)
   for(const item of items) resize.observe(item.element)
   new IntersectionObserver(([entry])=>{

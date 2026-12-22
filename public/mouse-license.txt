@@ -1,0 +1,10 @@
+Модель «Computer mouse» создал zhe_kan
+https://sketchfab.com/zhe_kan
+https://sketchfab.com/3d-models/computer-mouse-6e7940d9e2144efeae3468a906f27e07
+
+Лицензия Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+В SaveDrop изменены материалы, цвет и освещение, удалены исходные
+текстуры с логотипом и надписями. Геометрия оптимизирована для сайта.
+Для устройств без WebGL подготовлено изображение этой же модели.
