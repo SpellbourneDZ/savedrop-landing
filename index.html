@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SaveDrop — перенос игровых настроек между компьютерами</title>
-  <meta name="description" content="Переноси настройки 12 игр, включая CS2, VALORANT, Fortnite, PUBG и Apex Legends, на другой ПК по коду или через ZIP. SaveDrop работает на Windows без установки">
+  <title>SaveDrop — как перенести настройки игр на другой ПК</title>
+  <meta name="description" content="Сохрани настройки игр дома и загрузи их в компьютерном клубе по коду или из ZIP. SaveDrop работает на Windows без установки и регистрации">
   <meta name="theme-color" content="#a9d8ff">
   <script>
     document.documentElement.classList.add('dynamic-sky','dynamic-models')
@@ -29,7 +29,7 @@
   <header id="bar">
     <a class="brand" href="#top"><img src="/assets/keycap-clear.png" alt="" width="34" height="34">SaveDrop</a>
     <nav id="navigation" aria-label="Разделы страницы">
-      <a href="#demo">Как работает</a>
+      <a href="#demo">Как это работает</a>
       <a href="#games">Игры</a>
       <a href="#settings">Что переносится</a>
       <a href="#faq">Вопросы</a>
@@ -50,8 +50,8 @@
           <button type="button" class="piece aim" aria-label="Нажать клавишу с прицелом"></button>
           <button type="button" class="piece shift" aria-label="Нажать Shift"></button>
         </div>
-        <h1 id="headline"><span>Твои настройки</span> <span>На любом ПК</span></h1>
-        <p>Переноси настройки <a href="#games">12&nbsp;игр</a> из&nbsp;дома в&nbsp;клуб по&nbsp;коду или через&nbsp;ZIP</p>
+        <h1 id="headline"><span>Твои настройки</span> <span>на другом ПК</span></h1>
+        <p>Сохрани <a href="#games">настройки игр</a> дома, а&nbsp;в&nbsp;клубе загрузи их по&nbsp;коду или из&nbsp;ZIP-архива</p>
         <div class="actions">
           <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.3.1/SaveDrop.exe">Скачать для Windows</a></span>
           <span id="tour"><a href="#demo">Как это работает</a></span>
@@ -66,116 +66,100 @@
       </section>
     </div>
     <section class="games enter" id="games" aria-labelledby="games-title">
-      <h2 id="games-title">Настройки для <span>12 игр</span></h2>
+      <h2 id="games-title">Поддерживаемые <span>игры</span></h2>
+      <p class="games-lead">SaveDrop сам найдёт эти игры на&nbsp;твоём ПК и&nbsp;покажет, какие настройки можно перенести</p>
       <div id="game-carousel">
         <div class="game-posters">
           <figure>
-            <img src="/assets/games/cs2.webp" alt="Counter-Strike 2" width="480" height="640" loading="lazy">
+            <img src="/assets/games/cs2.webp" alt="Counter-Strike 2" width="496" height="660" loading="lazy">
             <figcaption>Counter-Strike 2</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/valorant.webp" alt="VALORANT" width="480" height="640" loading="lazy">
+            <img src="/assets/games/valorant.webp" alt="VALORANT" width="496" height="660" loading="lazy">
             <figcaption>VALORANT</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/fortnite.webp" alt="Fortnite" width="480" height="640" loading="lazy">
+            <img src="/assets/games/fortnite.webp" alt="Fortnite" width="246" height="369" loading="lazy">
             <figcaption>Fortnite</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/pubg.webp" alt="PUBG: BATTLEGROUNDS" width="480" height="640" loading="lazy">
+            <img src="/assets/games/pubg.webp" alt="PUBG: BATTLEGROUNDS" width="496" height="660" loading="lazy">
             <figcaption>PUBG: BATTLEGROUNDS</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/bf6.webp" alt="Battlefield 6" width="480" height="640" loading="lazy">
+            <img src="/assets/games/bf6.webp" alt="Battlefield 6" width="496" height="660" loading="lazy">
             <figcaption>Battlefield 6</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/bf2042.webp" alt="Battlefield 2042" width="480" height="640" loading="lazy">
+            <img src="/assets/games/bf2042.webp" alt="Battlefield 2042" width="496" height="660" loading="lazy">
             <figcaption>Battlefield 2042</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/minecraft.webp" alt="Minecraft: Java Edition" width="480" height="640" loading="lazy">
+            <img src="/assets/games/minecraft.webp" alt="Minecraft: Java Edition" width="496" height="660" loading="lazy">
             <figcaption>Minecraft: Java Edition</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/marvel.webp" alt="Marvel Rivals" width="480" height="640" loading="lazy">
+            <img src="/assets/games/marvel.webp" alt="Marvel Rivals" width="496" height="660" loading="lazy">
             <figcaption>Marvel Rivals</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/poe2.webp" alt="Path of Exile 2" width="480" height="640" loading="lazy">
+            <img src="/assets/games/poe2.webp" alt="Path of Exile 2" width="496" height="660" loading="lazy">
             <figcaption>Path of Exile 2</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/raiders.webp" alt="ARC Raiders" width="480" height="640" loading="lazy">
+            <img src="/assets/games/raiders.webp" alt="ARC Raiders" width="496" height="660" loading="lazy">
             <figcaption>ARC Raiders</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/apex.webp" alt="Apex Legends" width="480" height="640" loading="lazy">
+            <img src="/assets/games/apex.webp" alt="Apex Legends" width="496" height="660" loading="lazy">
             <figcaption>Apex Legends</figcaption>
           </figure>
           <figure>
-            <img src="/assets/games/finals.webp" alt="THE FINALS" width="480" height="640" loading="lazy">
+            <img src="/assets/games/finals.webp" alt="THE FINALS" width="300" height="399" loading="lazy">
             <figcaption>THE FINALS</figcaption>
           </figure>
         </div>
       </div>
-      <small class="game-credits">SaveDrop — независимая программа, не связанная с издателями игр<br>
-        <a href="https://github.com/SpellbourneDZ/savedrop/blob/v1.3.1/Assets/Covers/SOURCES.md">Обложки и правообладатели</a>
-      </small>
     </section>
     <section class="features wrap" id="settings">
       <h2 class="enter">Что <span>переносится?</span></h2>
       <div id="explore" class="enter">
-        <p>Клавиши и кнопки мыши, чувствительность, прицел, звук и интерфейс. Графику можно оставить местной. Настройки геймпада остаются на своём ПК</p>
+        <p>Сохрани назначения клавиш, чувствительность мыши, прицел, звук и интерфейс. Графику можно оставить на этом ПК</p>
       </div>
     </section>
     <section class="questions wrap enter" id="faq">
       <h2>Частые<br> вопросы</h2>
       <div class="answers">
         <details>
-          <summary>Как SaveDrop находит игры?</summary>
-          <p>При запуске и по кнопке «Обновить» программа проверяет библиотеки Steam и Epic Games, список установленных программ Windows и папки настроек. Если игра ещё не создала файлы, запусти её один раз, закрой и обнови список</p>
-          <p>Если профилей несколько, выбери свой по дате и времени изменения настроек. Игры без поддержки переноса видны в списке, но выбрать их нельзя</p>
-          <p>У всех 12 поддерживаемых игр есть встроенные обложки. Они работают без интернета</p>
+          <summary>Как запустить SaveDrop в&nbsp;клубе?</summary>
+          <p>Уточни, разрешает ли клуб запускать свои программы и&nbsp;менять настройки игр. Если да, скачай и&nbsp;открой SaveDrop.exe. Устанавливать программу и&nbsp;входить в&nbsp;аккаунт не&nbsp;нужно</p>
         </details>
         <details>
-          <summary>Подойдут ли старые копии?</summary>
-          <p>Да, SaveDrop открывает старые ZIP и облачные копии. Копии из версий 1.2.1, 1.2.2 и 1.3.0 не нужно сохранять заново</p>
-          <p>Состав копии зависит от версии игры и её локальных файлов. После входа игра или лаунчер могут загрузить настройки аккаунта поверх местных</p>
+          <summary>Что делать, если игры нет в&nbsp;списке?</summary>
+          <p>Проверь, есть ли игра среди <a href="#games">поддерживаемых</a>. Запусти её один раз, чтобы она создала файлы настроек. Закрой игру и&nbsp;нажми «Обновить» в&nbsp;SaveDrop</p>
+          <p>В&nbsp;список могут попасть и&nbsp;другие игры из&nbsp;библиотеки. Если рядом с&nbsp;игрой стоит «Недоступна», перенести её настройки пока нельзя</p>
         </details>
         <details>
-          <summary>Как запустить SaveDrop?</summary>
-          <p>Нажми «Скачать для Windows» вверху страницы и открой SaveDrop.exe (66 МБ). Файл пока без цифровой подписи. Проверить его контрольную сумму SHA-256 можно на <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.3.1">странице выпуска на GitHub</a></p>
+          <summary>Как выбрать свой профиль?</summary>
+          <p>Нажми на&nbsp;карточку игры и&nbsp;сверь дату и&nbsp;время последнего изменения настроек. Выбери профиль, которым пользовался во&nbsp;время игры</p>
         </details>
         <details>
-          <summary>Нужна ли установка в клубе?</summary>
-          <p>SaveDrop запускается из одного файла на Windows 10 и 11 x64. Уточни, разрешает ли клуб запуск своих программ и запись в папки настроек игр</p>
+          <summary>Где взять код доступа?</summary>
+          <p>Нажми «Сохранить в&nbsp;облако» и&nbsp;придумай код длиной от&nbsp;8 до&nbsp;64 символов. Введи его на&nbsp;другом ПК, чтобы загрузить настройки</p>
+          <p>Кто знает код, может скачать и&nbsp;заменить копию. Придумай отдельную фразу и&nbsp;храни её в&nbsp;секрете</p>
         </details>
         <details>
-          <summary>Нужно ли регистрироваться?</summary>
-          <p>Нет. Придумай отдельную фразу от 8 до 64 символов и введи её в программе на обоих ПК. Не используй пароль от других сервисов. Любой, кто знает код, может загрузить или заменить архив</p>
+          <summary>Как обновить копию по&nbsp;тому&nbsp;же коду?</summary>
+          <p>Снова выбери все нужные игры, введи прежний код и&nbsp;подтверди замену. По&nbsp;этому коду откроется последняя сохранённая копия. Настроек игр, которые ты пропустил, в&nbsp;ней не&nbsp;будет</p>
         </details>
         <details>
-          <summary>Что будет, если сохранить по тому же коду?</summary>
-          <p>После подтверждения новый архив целиком заменит предыдущий. Каждый раз выбирай все нужные игры. По коду откроется последняя успешно сохранённая копия. Предыдущие зашифрованные версии остаются в истории закрытого репозитория GitHub</p>
+          <summary>Можно перенести настройки без интернета?</summary>
+          <p>Да. Нажми «Сохранить архив» и&nbsp;перенеси ZIP на&nbsp;флешке. На&nbsp;другом ПК открой вкладку «Загрузить» и&nbsp;нажми «Загрузить из&nbsp;архива». Код не&nbsp;понадобится</p>
         </details>
         <details>
-          <summary>Можно обойтись без облака?</summary>
-          <p>Да. Выбери «Сохранить в ZIP», перенеси архив на другой компьютер и открой его на вкладке «Загрузить». Для этого не нужны интернет и код</p>
-        </details>
-        <details id="signing">
-          <summary>Как проверить подпись программы?</summary>
-          <p>Версия 1.3.1 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.3.1">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT</p>
-          <p>За код, проверку изменений и одобрение запросов на подпись отвечает <a href="https://github.com/SpellbourneDZ">SpellbourneDZ</a>. Для подписи допускаются только сборки из открытого репозитория клиента, созданные в GitHub Actions. Каждый запрос требует ручного одобрения</p>
-          <p>SaveDrop пока не участвует в программе <a href="https://signpath.org/">SignPath Foundation</a>. <a href="#privacy">Как обрабатываются данные</a></p>
-        </details>
-        <details id="privacy">
-          <summary>Конфиденциальность и хранение данных</summary>
-          <p>Автопоиск и перенос через ZIP работают локально. SaveDrop проверяет, закрыты ли игры, и перед заменой сохраняет полные оригиналы изменяемых файлов на этом ПК. В них могут быть данные профиля</p>
-          <p>ZIP и локальные резервные копии THE FINALS и ARC Raiders не зашифрованы. Для остальных десяти игр локальные оригиналы защищены средствами Windows. Восстановление доступно всем, кто использует ту же учётную запись Windows</p>
-          <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК</p>
-          <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена</p>
-          <p>Сайт размещён на Layero, а файлы выпусков загружаются с GitHub. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></p>
+          <summary>Откроется ли копия из&nbsp;старой версии?</summary>
+          <p>Да. SaveDrop открывает прежние ZIP-архивы и&nbsp;облачные копии. Чтобы добавить настройки, которые программа научилась переносить позже, сохрани новую копию</p>
+          <p>Набор настроек зависит от&nbsp;версии игры и&nbsp;файлов на&nbsp;ПК. После входа игра или лаунчер могут заменить их настройками из&nbsp;твоего аккаунта</p>
         </details>
       </div>
     </section>
@@ -185,21 +169,64 @@
     <section class="farewell" aria-label="Скачать программу">
       <div class="enter">
         <img src="/assets/keycap-clear.png" width="72" height="72" alt="" class="badge">
-        <h2>Играй как дома</h2>
+        <h2>В&nbsp;клубе как дома</h2>
         <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.3.1/SaveDrop.exe">Скачать для Windows</a></span>
-        <p>Бесплатно, без установки и регистрации</p>
+        <p>Бесплатно для Windows, без установки и&nbsp;регистрации</p>
       </div>
     </section>
     <footer class="wrap">
       <a class="brand" href="#top"><img src="/assets/keycap-clear.png" alt="" width="34" height="34">SaveDrop</a>
       <div class="policies">
         <a href="https://github.com/SpellbourneDZ/savedrop">Исходный код</a>
-        <a href="#signing">Политика подписи кода</a>
-        <a href="#privacy">Конфиденциальность</a>
-        <a href="/mouse-license.txt">Модель мыши</a>
+        <a href="#legal" aria-haspopup="dialog">Правовая информация</a>
       </div>
       <a class="up" href="#top" aria-label="Наверх">↑</a>
     </footer>
   </div>
+  <dialog class="legal" aria-labelledby="legal-title">
+    <div class="legal-head">
+      <h2 id="legal-title">Правовая информация</h2>
+      <form method="dialog">
+        <button aria-label="Закрыть" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="legal-body" tabindex="0">
+      <section id="legal">
+        <div class="legal-links">
+          <a href="#signing">Подпись программы</a>
+          <a href="#privacy">Конфиденциальность</a>
+          <a href="#licenses">Лицензии</a>
+        </div>
+        <h3>Игры и&nbsp;правообладатели</h3>
+        <p>SaveDrop — независимая программа, не связанная с издателями игр. Изображения и&nbsp;товарные знаки принадлежат их правообладателям</p>
+        <p><a href="https://github.com/SpellbourneDZ/savedrop/blob/v1.3.1/Assets/Covers/SOURCES.md">Обложки и правообладатели</a> · <a href="https://store.steampowered.com/app/2073850/THE_FINALS/">Кадры THE FINALS от&nbsp;Embark Studios</a></p>
+        <p><strong>Apex Legends, Battlefield 6 и Battlefield 2042.</strong> This project is not endorsed by or affiliated with EA or its licensors. <a href="https://help.ea.com/en/articles/security-and-rules/ea-content-policy/">Правила EA</a></p>
+        <p><strong>Fortnite.</strong> Часть материалов принадлежит Epic Games, Inc. и охраняется авторским правом и правами на товарные знаки. Epic сохраняет все права. Материал неофициальный, Epic его не одобряла. <a href="https://legal.epicgames.com/epicgames/fan-art-policy">Правила Epic</a></p>
+        <p><strong>VALORANT.</strong> Права на материалы и товарные знаки Riot Games принадлежат Riot Games, Inc. Riot Games не спонсирует и не одобряет SaveDrop. Мнения разработчика программы не отражают позицию Riot Games. <a href="https://www.riotgames.com/en/legal">Правила Riot Games</a></p>
+        <p><strong>Minecraft.</strong> SaveDrop не является официальным продуктом Minecraft. Программа не связана с Mojang или Microsoft и не одобрена ими. <a href="https://www.minecraft.net/en-us/usage-guidelines">Правила Minecraft</a></p>
+      </section>
+      <section id="signing">
+        <h3>Как проверить подпись программы?</h3>
+        <p>Версия 1.3.1 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.3.1">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT</p>
+        <p>За код, проверку изменений и одобрение запросов на подпись отвечает <a href="https://github.com/SpellbourneDZ">SpellbourneDZ</a>. Для подписи допускаются только сборки из открытого репозитория клиента, созданные в GitHub Actions. Каждый запрос требует ручного одобрения</p>
+        <p>SaveDrop пока не участвует в программе <a href="https://signpath.org/">SignPath Foundation</a>. <a href="#privacy">Как обрабатываются данные</a></p>
+      </section>
+      <section id="privacy">
+        <h3>Конфиденциальность и&nbsp;хранение данных</h3>
+        <p>Автопоиск и перенос через ZIP работают локально. SaveDrop проверяет, закрыты ли игры, и перед заменой сохраняет полные оригиналы изменяемых файлов на этом ПК. В них могут быть данные профиля</p>
+        <p>ZIP и локальные резервные копии THE FINALS и ARC Raiders не зашифрованы. Для остальных игр локальные оригиналы защищены средствами Windows. Восстановление доступно всем, кто использует ту же учётную запись Windows</p>
+        <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК</p>
+        <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена</p>
+        <p>Сайт размещён на Layero, а файлы выпусков загружаются с GitHub. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></p>
+      </section>
+      <section id="licenses">
+        <h3>Модели и&nbsp;лицензии</h3>
+        <p>Модель <a href="https://sketchfab.com/3d-models/computer-mouse-6e7940d9e2144efeae3468a906f27e07">Computer mouse</a> создал zhe_kan. В&nbsp;SaveDrop изменены материалы и освещение, убраны надписи. <a href="/mouse-license.txt">Изменения и лицензия CC BY 4.0</a></p>
+        <p><a href="/assets/OFL.txt">Medeo Sans</a> · <a href="/lucide-license.txt">Lucide</a> · <a href="/three-license.txt">Three.js</a> · <a href="/meshoptimizer-license.txt">Meshoptimizer</a> · <a href="/gradflow-license.txt">GradFlow</a> · <a href="/liquid-glass-license.txt">Liquid Glass</a> · <a href="/react-bits-license.txt">React Bits</a></p>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,43 +1,40 @@
 .games { overflow: clip }
-.games h2, .game-credits { padding-inline: 5% }
+.games h2, .games-lead { padding-inline: 5% }
 #game-carousel {
-  --stage-height: clamp(334px, 49.44vw, 544px);
-  --card-width: calc(var(--stage-height) * .54 * .75);
+  --stage-height: clamp(412px, 56vw, 612px);
+  --card-height: calc(var(--stage-height) * .59);
   width: 100%;
 }
 .game-stage { height: var(--stage-height); position: relative; isolation: isolate }
 .game-stage > :focus-visible { outline: 2px solid var(--link); outline-offset: -3px }
 .game-stage .flex-carousel__title { font-family: inherit; font-weight: 600 }
 .game-stage .flex-carousel__count { display: none }
-.games .game-credits { margin-top: 0 }
 
 /* Native scroll snap for reduced motion, disabled WebGL and the static HTML. */
 .game-strip, .game-posters {
   display: flex;
   gap: 12px;
-  scroll-snap-type: x mandatory;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .game-strip { position: relative; height: 100%; align-items: center }
 .game-strip button, .game-posters figure {
-  flex: 0 0 var(--card-width);
+  flex: none;
   scroll-snap-align: center;
 }
 .game-strip img, .game-posters img {
   display: block;
-  width: 100%;
-  aspect-ratio: 3/4;
-  height: auto;
-  object-fit: cover;
+  width: auto;
+  max-width: none;
+  height: var(--card-height);
   border-radius: 12px;
 }
-.game-posters { height: var(--stage-height); padding-block: calc(var(--stage-height) * .23) 0 }
+.game-posters { height: var(--stage-height); padding-block: calc(var(--stage-height) * .205) 0 }
 .game-posters figcaption { margin-top: 22px; text-align: center; font-size: 15px; font-weight: 600 }
 .game-controls {
   position: absolute;
-  top: calc(77% + 12px);
+  top: calc(79.5% + 12px);
   width: 100%;
   display: flex;
   justify-content: center;
@@ -63,6 +60,9 @@
 }
 .game-arrow svg { width: 20px; height: 20px }
 @media (max-width: 610px) {
-  #game-carousel { --stage-height: clamp(290px, 79vw, 334px) }
-  .games .game-credits { margin-top: 15px }
+  #game-carousel { --stage-height: clamp(344px, 94vw, 412px) }
+}
+.game-posters { scroll-snap-type: x mandatory }
+@media (prefers-reduced-motion: reduce) {
+  .game-strip { scroll-snap-type: x mandatory }
 }

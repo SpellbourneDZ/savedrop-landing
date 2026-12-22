@@ -111,7 +111,6 @@ void main() {
   float cardAspect = uSize.x / uSize.y;
   float imageAspect = uImage.x / max(uImage.y, 1.0);
   vec2 scale = imageAspect > cardAspect ? vec2(cardAspect / imageAspect, 1.0) : vec2(1.0, imageAspect / cardAspect);
-  scale /= 1.08;
   vec2 uv = vec2(local.x, 1.0 - local.y);
   uv = (uv - 0.5) * scale + 0.5;
   uv.x += uShift * (1.0 - scale.x) * 0.5;
@@ -240,7 +239,7 @@ const FlexCarousel = ({
   squeeze = 0.2,
   focusOnClick = true,
   autoplay = false,
-  interval = 4,
+  speed = 30,
   captions = true,
   captureWheel = true,
   onChange,
@@ -285,7 +284,7 @@ const FlexCarousel = ({
       squeeze,
       focusOnClick,
       autoplay,
-      interval,
+      speed,
       captureWheel
     };
     engineRef.current?.wake();
@@ -397,7 +396,6 @@ const FlexCarousel = ({
     let dirty = true;
     let activeIndex = -1;
     let interactedAt = -Infinity;
-    let autoplayAt = performance.now();
     let hasFocus = false;
     let deform = 0;
     let deformVel = 0;
@@ -716,7 +714,6 @@ const FlexCarousel = ({
         if (introState.t >= 1) {
           introState.running = false;
           introState.done = true;
-          autoplayAt = now;
           setRevealed(true);
         }
         animating = true;
@@ -747,11 +744,22 @@ const FlexCarousel = ({
         animating = true;
       }
 
+      // Move the entire strip in CSS pixels per second. Resume after the manual snap.
+      if (s.autoplay && !reducedMotion && introState.done && !pointer.down &&
+          !hasFocus && focus.target === 0 && focus.t < 0.01 && mode === 'spring' &&
+          now - interactedAt > 1500 && Math.abs(goal - pos) < 1) {
+        const shift = s.speed * dt;
+        goal += shift;
+        pos += shift;
+        animating = true;
+      }
+
       if (Math.abs(pos) > m.loop * 8) {
         const shift = Math.round(pos / m.loop) * m.loop;
         pos -= shift;
         goal -= shift;
         pointer.startPos -= shift;
+        lastPos -= shift;
       }
 
       const current = nearest(m, pos);
@@ -764,24 +772,6 @@ const FlexCarousel = ({
       if (focus.pending >= 0 && mode === 'spring' && Math.abs(goal - pos) < 1.5 && Math.abs(vel) < 30) {
         if (current === focus.pending) openFocus(current);
         else focus.pending = -1;
-      }
-
-      if (
-        s.autoplay &&
-        !reducedMotion &&
-        introState.done &&
-        focus.target === 0 &&
-        focus.t < 0.01 &&
-        !pointer.over &&
-        !pointer.down &&
-        !hasFocus &&
-        mode === 'spring' &&
-        Math.abs(goal - pos) < 1 &&
-        now - interactedAt > 3000 &&
-        now - autoplayAt > s.interval * 1000
-      ) {
-        autoplayAt = now;
-        step(m, 1);
       }
 
       const travel = Math.abs(pos - lastPos) / dt;
@@ -1141,7 +1131,7 @@ const FlexCarousel = ({
     };
 
     const onFocus = () => {
-      hasFocus = true;
+      hasFocus = container.matches(':focus-visible');
     };
     const onBlur = () => {
       hasFocus = false;
@@ -1165,7 +1155,6 @@ const FlexCarousel = ({
     resizeObserver.observe(container);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) autoplayAt = performance.now();
       start();
     });
     intersectionObserver.observe(container);

@@ -16,23 +16,52 @@ document.addEventListener('keydown', event => {
   }
 })
 
+// Старые ссылки из README и закладок открывают нужный раздел в том же окне.
+const legal = document.querySelector('.legal')
+let previousHash = ''
+function legalSection(hash) {
+  const section = document.getElementById(hash.slice(1))
+  return legal.contains(section) ? section : null
+}
 function openPolicy() {
-  const section = document.getElementById(location.hash.slice(1))
-  if (section instanceof HTMLDetailsElement) {
-    section.open = true
+  const section = legalSection(location.hash)
+  if (!section) {
+    previousHash = location.hash
+    if (legal.open) legal.close()
+    return
   }
+  if (!legal.open) legal.showModal()
+  const body = legal.querySelector('.legal-body')
+  body.scrollTop += section.getBoundingClientRect().top - body.getBoundingClientRect().top - 20
 }
 window.addEventListener('hashchange', openPolicy)
-document.querySelectorAll('a[href="#privacy"],a[href="#signing"]').forEach(link => {
-  link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true })
+legal.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]')
+  if (link && legalSection(link.hash)) {
+    event.preventDefault()
+    history.replaceState(history.state, '', link.hash)
+    openPolicy()
+    return
+  }
+  if (event.target !== legal) return
+  const {left, top, right, bottom} = legal.getBoundingClientRect()
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) legal.close()
 })
+function clearLegalHash() {
+  if (legalSection(location.hash)) history.replaceState(history.state, '', location.pathname + location.search + previousHash)
+}
+// Убираем якорь сразу, чтобы повторный переход на тот же раздел сработал.
+legal.addEventListener('beforetoggle', event => {
+  if (event.newState === 'closed') clearLegalHash()
+})
+if (!('onbeforetoggle' in legal)) legal.addEventListener('close', clearLegalHash)
 openPolicy()
 
 // Вкладки и иллюстрации над FAQ меняют высоту страницы при первом рендере.
 export function alignInitialSection() {
   const hash = location.hash
   const section = document.getElementById(hash.slice(1))
-  if (!section || hash === '#top') return
+  if (!section || hash === '#top' || legal.contains(section)) return
   document.fonts.ready.then(() => requestAnimationFrame(() => {
     if (location.hash === hash) section.scrollIntoView({behavior:'instant'})
   }))

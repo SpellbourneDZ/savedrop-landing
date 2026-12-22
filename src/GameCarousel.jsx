@@ -3,10 +3,11 @@ import { GlassButton } from './components/liquid-glass/glass-button'
 import './game-carousel.css'
 
 // Keep one complete copy on either side so the selected cover is always centered.
-function NativeStrip({ items, active, onChange, controls }) {
+function NativeStrip({ items, active, onChange, controls, paused }) {
   const scroller = useRef(null)
   const count = items.length
   const index = useRef(count + active)
+  const resume = useRef(0)
 
   useLayoutEffect(() => {
     const row = scroller.current
@@ -15,7 +16,10 @@ function NativeStrip({ items, active, onChange, controls }) {
       row.scrollLeft = row.children[i].offsetLeft - (row.clientWidth - row.children[i].offsetWidth) / 2
       onChange(i % count)
     }
-    const move = delta => center(count + (index.current + delta) % count)
+    const move = delta => {
+      resume.current = performance.now() + 1500
+      center(count + (index.current + delta) % count)
+    }
     controls.current = {move}
     const resize = new ResizeObserver(() => center(index.current))
     resize.observe(row)
@@ -26,15 +30,39 @@ function NativeStrip({ items, active, onChange, controls }) {
     }
   }, [controls, count, onChange])
 
+  useEffect(() => {
+    if (paused || reducedMotion.matches) return
+    const row = scroller.current
+    let frame, last, fraction = 0
+    function advance(now) {
+      if (now > resume.current && last && !row.matches(':active')) {
+        fraction += options.speed * Math.min(now - last, 50) / 1000
+        const dx = Math.floor(fraction)
+        fraction -= dx
+        if (dx) row.scrollLeft += dx
+      }
+      last = now
+      frame = requestAnimationFrame(advance)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame)
+      if (entry.isIntersecting) frame = requestAnimationFrame(advance)
+    })
+    observer.observe(row)
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+  }, [paused])
+
   function scroll() {
     const row = scroller.current
-    const stride = (row.children[count].offsetLeft - row.children[0].offsetLeft) / count
     const middle = row.scrollLeft + row.clientWidth / 2
-    const i = Math.round((middle - row.children[0].offsetWidth / 2) / stride)
-    if (i < 0 || i >= 3 * count || i === index.current) return
+    const cycle = row.children[count].offsetLeft - row.children[0].offsetLeft
+    if (middle < cycle / 2) row.scrollLeft += cycle
+    if (middle >= 2.5 * cycle) row.scrollLeft -= cycle
+    const x = row.scrollLeft + row.clientWidth / 2
+    const i = Array.from(row.children).findIndex(el => x < el.offsetLeft + el.offsetWidth + options.gap / 2)
+    if (i < 0 || i === index.current) return
     index.current = i
     onChange(i % count)
-    if (i < count / 2 || i >= count * 2.5) controls.current.move(0)
   }
 
   return <div ref={scroller} className="game-strip" tabIndex={0} aria-label="Обложки игр"
@@ -43,10 +71,10 @@ function NativeStrip({ items, active, onChange, controls }) {
       e.preventDefault()
       controls.current.move(e.key === 'ArrowLeft' ? -1 : 1)
     }}>
-    {[...items, ...items, ...items].map(({src, title}, i) =>
+    {[...items, ...items, ...items].map(({src, title, width, height}, i) =>
       <button key={i} type="button" tabIndex={-1} aria-hidden={i < count || i >= 2 * count}
         onClick={() => controls.current.move(i - index.current)}>
-        <img src={src} alt={title} draggable="false" />
+        <img src={src} width={width} height={height} alt={title} draggable="false" />
       </button>)}
   </div>
 }
@@ -65,8 +93,8 @@ function Arrow({ direction, move }) {
 const options = {
   preset: 'liquid',
   intro: 'deal',
-  fit: 'portrait',
-  cardHeight: 0.54,
+  fit: 'natural',
+  cardHeight: 0.59,
   gap: 12,
   radius: 12,
   lensWidth: 1.36,
@@ -82,7 +110,7 @@ const options = {
   squeeze: 0.08,
   focusOnClick: false,
   autoplay: true,
-  interval: 2,
+  speed: 30,
   captions: true,
   captureWheel: false
 }
@@ -118,23 +146,12 @@ export function GameCarousel({ items }) {
     }
   }, [native, fallback])
 
-  useEffect(() => {
-    if (!native || paused || reducedMotion.matches) return
-    const timer = setInterval(() => {
-      if (document.hidden || reducedMotion.matches) return
-      const {top, bottom} = viewport.current.getBoundingClientRect()
-      if (bottom > 0 && top < innerHeight) controls.current?.move(1)
-    }, options.interval * 1000)
-    return () => clearInterval(timer)
-  }, [native, paused])
-
   const move = delta => controls.current?.move(delta)
   const game = items[active]
-  return <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-    onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+  return <div onFocus={e => setPaused(e.target.matches(':focus-visible'))} onBlur={() => setPaused(false)}>
     <div ref={viewport} className="game-stage" data-glass-skip>
       {native ? <>
-        <NativeStrip items={items} active={active} onChange={setActive} controls={controls} />
+        <NativeStrip items={items} active={active} onChange={setActive} controls={controls} paused={paused} />
         <div className="game-controls">
           <Arrow direction={-1} move={move} />
           <h3 aria-live={paused ? 'polite' : 'off'}>{game.title}</h3>
