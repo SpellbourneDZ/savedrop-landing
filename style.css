@@ -197,6 +197,8 @@ dialog::backdrop { background:#06142eda; backdrop-filter:blur(19px) }
 .game-list details[open] summary::after { transform:translateY(2px) rotate(225deg); background:transparent }
 .game-list details[open] summary,.game-list summary:hover { color:var(--link) }
 .game-list details p { padding:0 12px 22px 0; font-size:16px }
+.game-credits { display:block; margin-top:28px; text-align:center; text-wrap:balance; color:var(--text); font-size:14px; line-height:1.55 }
+.game-credits a { color:var(--link); text-decoration:underline; text-underline-offset:3px }
 .features h2 { text-align:center; margin-bottom:52px }
 #explore { display:grid; grid-template-columns:1.1fr 1fr; gap:6%; align-items:center; padding:26px 4% 26px 26px;
   background:linear-gradient(128deg,#d9e8ff,#eff8ff 60%,#d6f5f0); border-radius:40px }
