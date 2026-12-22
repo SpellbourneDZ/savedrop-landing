@@ -81,9 +81,12 @@ nav a,.policies a { transition:opacity .18s ease }
 #menu { display:none }
 
 .opening { position:relative; isolation:isolate; overflow:clip }
-.sky { position:absolute; top:0; width:100%; height:clamp(900px,73vw,1250px); z-index:-2; background:var(--page); overflow:hidden }
-.sky img,.horizon { position:absolute; inset:0; width:100%; height:100% }
-:root:not(.dark) .night, .dark .day { opacity:0 }
+.sky { position:absolute; top:0; width:100%; height:clamp(900px,73vw,1250px); z-index:-2; background:linear-gradient(#56a6ff,#9ce4ff 75%,var(--page)); overflow:hidden }
+.dark .sky { background:linear-gradient(#001026,#063869) }
+.still { position:absolute; inset:0; width:100%; height:100%; background-size:100% 100% }
+.dynamic-sky :not(.static-sky)>.still { display:none }
+.sky .still { background-image:url(/assets/day-top.webp) }
+.dark .sky .still { background-image:url(/assets/night-top.webp) }
 .sky::after { content:''; position:absolute; inset:0;
   background:linear-gradient(#c7e9ff80,#d1efff4d 46%,transparent 72%,var(--page))
 }
@@ -223,7 +226,8 @@ details p:last-child { padding-bottom:28px }
 details a { text-decoration:underline; text-underline-offset:3px; color:var(--link) }
 details[open] p { animation: appear .25s var(--ease-out) }
 .closing { position:relative; isolation:isolate; background:var(--page); overflow:clip }
-.horizon { z-index:-2; object-fit:cover; object-position:50% 45%; mask-image:linear-gradient(transparent,#000 32%) }
+.horizon { z-index:-2; background:url(/assets/day-bottom.webp) 50% 45% / cover; mask-image:linear-gradient(transparent,#000 32%) }
+.dark .horizon { background-image:url(/assets/night-bottom.webp) }
 .closing::before { content:''; position:absolute; inset:0; background:linear-gradient(transparent 55%,#fff3); z-index:-1 }
 .dark .closing::before {
   background:radial-gradient(ellipse 32% 21% at 50% 63%,#031532a6,transparent),
@@ -317,11 +321,10 @@ footer .brand { font-size:22px }
   .orbit .mouse { width:min(26%,96px); right:8%; top:69px }
   .orbit .aim { width:clamp(62px,17vw,95px); left:-4%; top:64% }
   .orbit .shift { width:clamp(60px,16vw,86px); right:-3%; top:69% }
-  .sky { height:680px; background:linear-gradient(#56a6ff,#9ce4ff 75%,var(--page)) }
-  .sky img { top:154px; height:526px; width:129%; max-width:none; margin-left:-14.5%;
+  .sky { height:680px }
+  .sky .still { top:154px; height:526px; width:129%; margin-left:-14.5%;
     mask-image:linear-gradient(transparent,#000 24%) }
-  .dark .sky { background:linear-gradient(#001026,#063869) }
-  .dark .sky img { top:72px; height:608px; width:122%; margin-left:-11% }
+  .dark .sky .still { top:72px; height:608px; width:122%; margin-left:-11% }
   .dark .sky::after { background:linear-gradient(transparent 42%,#04163370 73%,var(--page)) }
   #demo { width:94% }
   .frame { border-radius:15px; padding:5px }
@@ -340,7 +343,7 @@ footer .brand { font-size:22px }
   .choices [data-glass-accordion-item] { padding-inline:16px }
   summary { font-size:18px; gap:14px }
   .farewell { padding:66px 18px 85px }
-  .horizon.night { object-position:72% 50%; top:-17%; mask-image:linear-gradient(transparent 17%,#000 34%,#000 88%,transparent) }
+  .dark .horizon { background-position:72% 50%; top:-17%; mask-image:linear-gradient(transparent 17%,#000 34%,#000 88%,transparent) }
   .dark .closing::before { background:linear-gradient(transparent 22%,#0416338c 49%,transparent 78%) }
   .badge { width:58px }
   .farewell p { font-size:14px }
@@ -358,6 +361,14 @@ footer .brand { font-size:22px }
   .orbit .aim { left:-7% }
   .orbit .shift { right:-6% }
 }
+.atmosphere { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+@media (prefers-reduced-motion:no-preference) {
+  .atmosphere { animation:sky-in .45s ease-out both }
+  @keyframes sky-in { from { opacity:0 } to { opacity:1 } }
+}
+.closing .atmosphere { z-index:-2; mask-image:linear-gradient(transparent,#000 30%) }
+.has-clouds.sky::after { background:linear-gradient(transparent 74%,var(--page)) }
+
 /* Мягкий переход от центра переключателя до дальнего угла экрана. */
 ::view-transition-old(root),::view-transition-new(root) {
   animation:none;

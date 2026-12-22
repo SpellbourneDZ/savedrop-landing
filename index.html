@@ -7,6 +7,7 @@
   <meta name="description" content="Переноси настройки THE FINALS и ARC Raiders на другой ПК по коду или через ZIP. Сохрани графику компьютера и верни прежние настройки после игры.">
   <meta name="theme-color" content="#a9d8ff">
   <script>
+    document.documentElement.classList.add('dynamic-sky')
     // Устанавливаем тему до первой отрисовки страницы.
     let preference
     try { preference = localStorage.getItem('savedrop-theme') } catch {}
@@ -36,10 +37,7 @@
   </header>
   <main>
     <div class="opening">
-      <div class="sky" aria-hidden="true">
-        <img class="day" src="/assets/day-top.webp" width="1672" height="941" alt="" fetchpriority="high">
-        <img class="night" src="/assets/night-top.webp" width="1672" height="941" alt="" fetchpriority="high">
-      </div>
+      <div class="sky" aria-hidden="true"><div class="still"></div></div>
       <section class="intro" aria-labelledby="headline">
         <div class="orbit" aria-hidden="true" data-glass-skip>
           <div class="piece w"><img src="/assets/w.webp" width="627" height="627" alt=""></div>
@@ -108,8 +106,7 @@
     </section>
   </main>
   <div class="closing">
-    <img class="horizon day" src="/assets/day-bottom.webp" loading="lazy" alt="" width="1672" height="941">
-    <img class="horizon night" src="/assets/night-bottom.webp" loading="lazy" alt="" width="1672" height="941">
+    <div class="still horizon" aria-hidden="true"></div>
     <section class="farewell" aria-label="Скачать программу">
       <div class="enter">
         <img src="/assets/logo.svg" width="72" height="72" alt="" class="badge">
