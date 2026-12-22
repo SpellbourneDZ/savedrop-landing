@@ -93,7 +93,7 @@ function Preview({step}) {
   }
   return <div className="large">
     <button onClick={toggle} aria-pressed={zoom} aria-label="Увеличить снимок">
-      <img alt={step.title} width="2192" height="1460" src={'/assets/'+step.value+'-1.3.0.webp'}/>
+      <img alt={step.title} width="2192" height="1460" src={'/assets/'+step.value+'-1.3.1.webp'}/>
     </button>
   </div>
 }
@@ -111,7 +111,7 @@ function Showcase() {
     </div>
   return <>
     <button className="frame" onClick={()=>{setOpen(true); viewer.current.showModal()}} aria-haspopup="dialog" aria-label="Открыть обзор программы">
-      {steps.map(item => <img key={item.value} width="2192" height="1460" src={'/assets/'+item.value+'-1.3.0.webp'}
+      {steps.map(item => <img key={item.value} width="2192" height="1460" src={'/assets/'+item.value+'-1.3.1.webp'}
         alt={item.title} aria-hidden={item !== current} className={item===current?'selected':''}/>)}
       <span className="zoom"><Icon name="zoom"/></span>
     </button>
