@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SaveDrop — перенос игровых настроек между компьютерами</title>
-  <meta name="description" content="Переноси настройки THE FINALS и ARC Raiders на другой ПК по коду или через ZIP. Сохрани графику компьютера и верни прежние настройки после игры.">
+  <meta name="description" content="Переноси настройки 12 игр, включая CS2, VALORANT, Fortnite, PUBG и Apex Legends, на другой ПК по коду или через ZIP. SaveDrop работает на Windows без установки">
   <meta name="theme-color" content="#a9d8ff">
   <script>
     document.documentElement.classList.add('dynamic-sky','dynamic-models')
@@ -26,6 +26,7 @@
     <a class="brand" href="#top"><img src="/assets/logo.svg" alt="" width="34" height="34">SaveDrop</a>
     <nav id="navigation" aria-label="Разделы страницы">
       <a href="#demo">Как работает</a>
+      <a href="#games">Игры</a>
       <a href="#settings">Что переносится</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -46,20 +47,80 @@
           <div class="piece shift"></div>
         </div>
         <h1 id="headline"><span>Твои настройки</span> <span>На любом ПК</span></h1>
-        <p>Переноси настройки <b>THE&nbsp;FINALS</b> и <b>ARC&nbsp;Raiders</b> с&nbsp;домашнего компьютера в&nbsp;клуб по&nbsp;коду или через&nbsp;ZIP</p>
+        <p>Переноси настройки <a href="#games">12&nbsp;игр</a> из&nbsp;дома в&nbsp;клуб по&nbsp;коду или через&nbsp;ZIP</p>
         <div class="actions">
-          <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.1.0/SaveDrop.exe">Скачать для Windows</a></span>
+          <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.2.1/SaveDrop.exe">Скачать для Windows</a></span>
           <span id="tour"><a href="#demo">Как это работает</a></span>
         </div>
-        <div class="meta">Windows 10 / 11 x64 <i></i> 65 МБ <i></i> <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.1.0">Версия 1.1.0</a></div>
+        <div class="meta">Windows 10 / 11 x64 <i></i> 65 МБ <i></i> <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.2.1">Версия 1.2.1</a></div>
       </section>
       <section id="demo" aria-label="Как работает SaveDrop">
         <div id="showcase">
-          <div class="frame"><img src="/assets/save-1.1.0.webp" alt="Окно SaveDrop с выбором игр" width="1792" height="1296"></div>
+          <div class="frame"><img src="/assets/save-1.2.1.webp" alt="Библиотека SaveDrop с поиском и выбором игр" width="2200" height="1264"></div>
           <noscript>Закрой игры и сохрани настройки по коду или в ZIP. На другом ПК открой копию и примени её. После игры нажми «Вернуть прежние настройки»</noscript>
         </div>
       </section>
     </div>
+    <section class="games wrap enter" id="games" aria-labelledby="games-title">
+      <h2 id="games-title">Настройки для <span>12 игр</span></h2>
+      <p>Выбери игру, чтобы узнать, что можно перенести</p>
+      <div class="game-list">
+        <div>
+          <details>
+            <summary>Counter-Strike 2</summary>
+            <p>Клавиши, кнопки и колесо мыши в первом слоте, чувствительность, прицел, радар, звук и графика. Пользовательские консольные команды остаются на месте</p>
+          </details>
+          <details>
+            <summary>VALORANT</summary>
+            <p>Общая раскладка клавиш и кнопок мыши, чувствительность, прицел, мини-карта, звук и графика. Отдельные профили агентов остаются на ПК</p>
+          </details>
+          <details>
+            <summary>Fortnite</summary>
+            <p>Основные и дополнительные клавиши и кнопки мыши для совпадающих действий, чувствительность по осям X и Y, звук, интерфейс и графика</p>
+          </details>
+          <details>
+            <summary>PUBG: BATTLEGROUNDS</summary>
+            <p>Клавиши, мышь, прицел, звук и графика. Если игра сохранила чувствительность для 2×, 3×, 4×, 6×, 8× или 15×, эти увеличения появятся в предпросмотре копии</p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>Apex Legends</summary>
+            <p>Назначения клавиш и кнопок мыши для совпадающих действий и слотов, чувствительность, цвет прицела, звук, интерфейс и графика</p>
+          </details>
+          <details>
+            <summary>THE FINALS</summary>
+            <p>Клавиши и кнопки мыши, чувствительность, прицел, звук, интерфейс, графика и поле зрения</p>
+          </details>
+          <details>
+            <summary>ARC Raiders</summary>
+            <p>Клавиши и кнопки мыши, чувствительность, прицел, звук, интерфейс, графика и поле зрения</p>
+          </details>
+          <details>
+            <summary>Marvel Rivals</summary>
+            <p>Качество звука и графика. Клавиши и чувствительность мыши остаются на этом ПК</p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>Battlefield 6</summary>
+            <p>Чувствительность мыши, звук и графика в версии Steam, включая настройки сетевой игры</p>
+          </details>
+          <details>
+            <summary>Battlefield 2042</summary>
+            <p>Чувствительность мыши, громкость и графика, включая разрешение и поле зрения</p>
+          </details>
+          <details>
+            <summary>Minecraft: Java Edition</summary>
+            <p>Клавиши, кнопки и чувствительность мыши, звук, интерфейс и графика из стандартной папки игры</p>
+          </details>
+          <details>
+            <summary>Path of Exile 2</summary>
+            <p>Клавиши действий и перемещения WASD, звук и графика. Данные для входа в аккаунт остаются на ПК</p>
+          </details>
+        </div>
+      </div>
+    </section>
     <section class="features wrap" id="settings">
       <h2 class="enter">Что переносится<span>?</span></h2>
       <div id="explore" class="enter">
@@ -70,8 +131,18 @@
       <h2>Частые<br> вопросы</h2>
       <div class="answers">
         <details>
+          <summary>Как SaveDrop находит игры?</summary>
+          <p>При запуске и по кнопке «Обновить» программа проверяет библиотеки Steam и Epic Games, список установленных программ Windows и папки настроек. Если игра ещё не создала файлы, запусти её один раз, закрой и обнови список</p>
+          <p>Если профилей несколько, выбери свой по дате и времени изменения настроек. Игры без поддержки переноса видны в списке, но выбрать их нельзя</p>
+        </details>
+        <details>
+          <summary>Подойдут ли старые копии?</summary>
+          <p>Да, SaveDrop открывает старые ZIP и облачные копии. Для переноса новых игр, раскладок и прицелов обнови программу на обоих ПК до версии 1.2.1 и сохрани настройки заново</p>
+          <p>Состав копии зависит от версии игры и её локальных файлов. После входа игра или лаунчер могут загрузить настройки аккаунта поверх местных</p>
+        </details>
+        <details>
           <summary>Как запустить SaveDrop?</summary>
-          <p>Нажми «Скачать для Windows» вверху страницы и открой SaveDrop.exe (65 МБ). Файл пока без цифровой подписи. Проверить его контрольную сумму SHA-256 можно на <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.1.0">странице выпуска на GitHub</a></p>
+          <p>Нажми «Скачать для Windows» вверху страницы и открой SaveDrop.exe (65 МБ). Файл пока без цифровой подписи. Проверить его контрольную сумму SHA-256 можно на <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.2.1">странице выпуска на GitHub</a></p>
         </details>
         <details>
           <summary>Нужна ли установка в клубе?</summary>
@@ -83,7 +154,7 @@
         </details>
         <details>
           <summary>Что будет, если сохранить по тому же коду?</summary>
-          <p>После подтверждения новый архив целиком заменит предыдущий. Если хочешь перенести обе игры, каждый раз выбирай обе. По коду откроется последняя успешно сохранённая копия. Предыдущие зашифрованные версии остаются в истории закрытого репозитория GitHub</p>
+          <p>После подтверждения новый архив целиком заменит предыдущий. Каждый раз выбирай все нужные игры. По коду откроется последняя успешно сохранённая копия. Предыдущие зашифрованные версии остаются в истории закрытого репозитория GitHub</p>
         </details>
         <details>
           <summary>Можно обойтись без облака?</summary>
@@ -91,13 +162,14 @@
         </details>
         <details id="signing">
           <summary>Как проверить подпись программы?</summary>
-          <p>Версия 1.1.0 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.1.0">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT</p>
+          <p>Версия 1.2.1 выпущена без цифровой подписи. Сравни SHA-256 скачанного файла с суммой в <a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/tag/v1.2.1">описании выпуска</a>. Исходный код клиента доступен <a href="https://github.com/SpellbourneDZ/savedrop">на GitHub</a> по лицензии MIT</p>
           <p>За код, проверку изменений и одобрение запросов на подпись отвечает <a href="https://github.com/SpellbourneDZ">SpellbourneDZ</a>. Для подписи допускаются только сборки из открытого репозитория клиента, созданные в GitHub Actions. Каждый запрос требует ручного одобрения</p>
-          <p>Подали заявку на подпись будущих выпусков через <a href="https://signpath.io/">SignPath.io</a> по бесплатной программе <a href="https://signpath.org/">SignPath Foundation</a>. Участие пока не подтверждено. <a href="#privacy">Как обрабатываются данные</a></p>
+          <p>SaveDrop пока не участвует в программе <a href="https://signpath.org/">SignPath Foundation</a>. <a href="#privacy">Как обрабатываются данные</a></p>
         </details>
         <details id="privacy">
           <summary>Конфиденциальность и хранение данных</summary>
-          <p>Перенос через ZIP работает локально. SaveDrop читает файлы настроек игр и проверяет, закрыты ли игры. Перед заменой программа сохраняет оригиналы на этом ПК. Архив ZIP и резервные копии на диске не зашифрованы</p>
+          <p>Автопоиск и перенос через ZIP работают локально. SaveDrop проверяет, закрыты ли игры, и перед заменой сохраняет полные оригиналы изменяемых файлов на этом ПК. В них могут быть данные профиля</p>
+          <p>ZIP и локальные резервные копии THE FINALS и ARC Raiders не зашифрованы. Для остальных десяти игр локальные оригиналы защищены средствами Windows. Восстановление доступно всем, кто использует ту же учётную запись Windows</p>
           <p>Клиент обращается к облаку только при сохранении или загрузке по коду. Он шифрует архив на ПК и передаёт серверу на Layero зашифрованные данные и производный идентификатор доступа. При загрузке клиент запрашивает копию по идентификатору. Текст кода и ключ расшифровки остаются на ПК</p>
           <p>Сервер хранит зашифрованные архивы в закрытом репозитории GitHub. Предыдущие версии сохраняются в истории. Автоматического удаления нет. Кто знает код, может загрузить и заменить копию. На общем ПК не оставляй код в буфере обмена</p>
           <p>Сайт размещён на Layero, а файлы выпусков загружаются с GitHub. При подключении сервисы могут получать технические данные, включая IP-адрес. Подробнее в политиках <a href="https://layero.ru/privacy">Layero</a> и <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></p>
@@ -111,7 +183,7 @@
       <div class="enter">
         <img src="/assets/logo.svg" width="72" height="72" alt="" class="badge">
         <h2>Играй как дома</h2>
-        <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.1.0/SaveDrop.exe">Скачать для Windows</a></span>
+        <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.2.1/SaveDrop.exe">Скачать для Windows</a></span>
         <p>Бесплатно, без установки и регистрации</p>
       </div>
     </section>
