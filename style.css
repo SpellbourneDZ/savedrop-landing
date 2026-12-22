@@ -27,7 +27,7 @@ h2 { font-size: clamp(44px,5.2vw,76px) }
 h2 span { color: var(--accent) }
 p { text-wrap: pretty }
 .enter.observed { opacity:0; transform:translateY(32px); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out) }
-.enter.observed.visible { opacity:1; transform:none }
+.enter.observed.visible,.enter.observed:target,.enter.observed:has(:target) { opacity:1; transform:none }
 
 #bar, .utilities, .brand, nav, footer, .policies, .actions, .meta { display:flex; align-items:center }
 #bar {
@@ -126,7 +126,7 @@ body:has(dialog[open]) { overflow:hidden }
 dialog { background:none; color:white; border:0; width:min(96vw,1150px); max-width:none; margin:auto; max-height:98dvh; padding:0; overflow:auto }
 dialog::backdrop { background:#06142eda; backdrop-filter:blur(19px) }
 .viewer { display:flex; flex-direction:column; align-items:center; padding:8px 0; position:relative }
-.large { width:min(100%,max(350px,calc((100dvh - 196px)*1.289))); margin:0 auto 15px;
+.large { margin:0 auto 15px;
   aspect-ratio:1712/1328; border-radius:15px; outline:1px solid #fff4; overflow:auto; overscroll-behavior:contain }
 .large button { display:block; width:100%; cursor:zoom-in }
 .large button[aria-pressed=true] { width:clamp(860px,170%,1712px); cursor:zoom-out }

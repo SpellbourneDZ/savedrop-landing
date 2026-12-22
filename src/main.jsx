@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { GlassButton } from './components/liquid-glass/glass-button'
 import { GlassTabs } from './components/liquid-glass/glass-tabs'
 import { GlassAccordion, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from './components/liquid-glass/glass-accordion'
-import './motion.js'
+import { alignInitialSection } from './motion.js'
 
 const icons = {
   windows: <path fill="currentColor" stroke="none" d="M2 2h9.3v9.3H2zM12.7 2H22v9.3h-9.3zM2 12.7h9.3V22H2zM12.7 12.7H22V22h-9.3z"/>,
@@ -105,6 +105,7 @@ const features = [
 ]
 
 function Explore(){
+  React.useLayoutEffect(alignInitialSection, [])
   const [active, select] = useState('keys')
   return <>
     <div className={'visual '+active} aria-hidden="true" data-glass-skip>

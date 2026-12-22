@@ -25,14 +25,23 @@ function openPolicy() {
   const section = document.getElementById(location.hash.slice(1))
   if (section instanceof HTMLDetailsElement) {
     section.open = true
-    section.scrollIntoView()
   }
 }
 window.addEventListener('hashchange', openPolicy)
 document.querySelectorAll('a[href="#privacy"],a[href="#signing"]').forEach(link => {
   link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true })
 })
-window.addEventListener('load', openPolicy, {once:true})
+openPolicy()
+
+// Вкладки и иллюстрации над FAQ меняют высоту страницы при первом рендере.
+export function alignInitialSection() {
+  const hash = location.hash
+  const section = document.getElementById(hash.slice(1))
+  if (!section || hash === '#top') return
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    if (location.hash === hash) section.scrollIntoView({behavior:'instant'})
+  }))
+}
 
 const enter = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) {
