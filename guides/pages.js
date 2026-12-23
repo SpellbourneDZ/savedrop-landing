@@ -1,6 +1,7 @@
 import { games } from './games.js'
 
 const origin = 'https://savedrop.ru'
+const homeLastmod = '2026-12-23'
 const guideListTitle = 'Инструкции по играм'
 const path = game => `/guides/${game.slug}/`
 const cover = game => `/assets/games/${game.id}.webp`
@@ -36,20 +37,22 @@ function pageMetadata(game) {
 }
 
 function directory(current) {
-  return `<section class="guide-index" aria-labelledby="guide-list">
+  const links = `<section class="guide-index" aria-labelledby="guide-list" data-nosnippet>
     <h2 id="guide-list">${guideListTitle}</h2>
     <ul>${games.map(game => `<li><a href="${path(game)}"${game === current ? ' aria-current="page"' : ''}>${game.name}</a></li>`).join('\n')}</ul>
   </section>`
+  // На главной индексируется весь каталог. В инструкциях это сквозная навигация.
+  return current ? `<!--noindex-->${links}<!--/noindex-->` : links
 }
 
 function guideBody(game, download) {
   const name = game.short || game.name
-  const graphics = game.graphics || 'Оставь флажок «Оставить графику этого ПК», чтобы сохранить местные настройки экрана. Для переноса графики сними его'
+  const graphics = game.graphics || 'По умолчанию разрешение экрана и качество графики на втором ПК останутся прежними. Чтобы перенести их из копии, сними флажок «Оставить графику этого ПК»'
   const steps = [
     ['Подготовь игру', game.prepare],
-    ['Сохрани настройки дома', `Запусти SaveDrop.exe и на вкладке «Сохранить» выбери ${game.name}. Нажми «Сохранить в облако» и придумай отдельный код длиной от 8 до 64 символов. Никому его не сообщай. Для переноса без облака нажми «Сохранить архив» и возьми ZIP с собой`],
-    ['Открой копию на другом ПК', `Запусти ${name} хотя бы один раз и закрой игру. В SaveDrop открой вкладку «Загрузить». Введи код и нажми «Загрузить» или выбери «Загрузить из архива» и открой свой ZIP`],
-    ['Выбери, что применить', `Выбери ${game.name} в списке. ${graphics}. Нажми «Применить настройки»`],
+    ['Сохрани настройки на первом ПК', `В SaveDrop на вкладке «Сохранить» выбери ${game.name}. Для переноса через флешку нажми «Сохранить архив» и запиши на неё ZIP. Для переноса по коду нажми «Сохранить в облако» и придумай отдельный код длиной от 8 до 64 символов. Никому его не сообщай`],
+    ['Открой копию на другом ПК', `Запусти ${name} хотя бы один раз и закрой игру. В SaveDrop открой вкладку «Загрузить». Введи код и нажми «Загрузить» или выбери «Загрузить из архива» и открой ZIP. Отметь ${game.name} в списке игр`],
+    ['Проверь настройки графики', `${graphics}. Нажми «Применить настройки»`],
     ['Проверь результат в игре', game.verify]
   ]
   const faq = [
@@ -156,7 +159,7 @@ export function gamePages(typograf) {
           type: 'asset', fileName: 'sitemap.xml',
           source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${origin}/</loc></url>
+  <url><loc>${origin}/</loc><lastmod>${homeLastmod}</lastmod></url>
 ${urls.join('\n')}
 </urlset>`
         })

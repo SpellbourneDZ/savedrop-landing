@@ -62,16 +62,7 @@ for (const slot of document.querySelectorAll('.download-slot, #repository')) {
   )
 }
 
-const steps = [
-  {value:'save', label:'Сохранить', title:'Сохрани настройки игр',
-   text:'Закрой игры и выбери их в SaveDrop. Нажми «Сохранить в облако» и придумай код или выбери «Сохранить архив», чтобы получить ZIP'},
-  {value:'load', label:'Загрузить', title:'Примени настройки на другом ПК',
-   text:'Запусти игру один раз и закрой её. В SaveDrop на вкладке «Загрузить» введи код или открой ZIP. Выбери игру и нажми «Применить настройки»'},
-  {value:'restore', label:'Вернуть', title:'Верни прежние настройки',
-   text:'После матча в клубе или у друга закрой игру. На вкладке «Загрузить» нажми «Вернуть прежние настройки», проверь список игр и выбери «Восстановить»'}
-]
-
-function Showcase() {
+function Showcase({steps}) {
   const [step, setStep] = useState('save')
   const current = steps.find(item => item.value === step)
   return <>
@@ -167,7 +158,12 @@ function Explore() {
 
 const showcase = document.getElementById('showcase')
 if (showcase) {
-  createRoot(showcase).render(<Showcase/>)
+  // Инструкция доступна целиком без JS. Вкладки используют тот же текст.
+  const steps = Array.from(showcase.querySelectorAll('[data-step]'), el => ({
+    value: el.dataset.step, label: el.dataset.label,
+    title: el.querySelector('h3').textContent, text: el.querySelector('p').textContent
+  }))
+  createRoot(showcase).render(<Showcase steps={steps}/>)
   createRoot(document.getElementById('explore')).render(<Explore/>)
   const gameRoot = document.getElementById('game-carousel')
   const games = Array.from(gameRoot.querySelectorAll('.game-cover img'), img => ({
