@@ -6,6 +6,26 @@ const cover = game => `/assets/games/${game.id}.webp`
 const dimensions = game => game.id === 'fortnite' ? 'width="246" height="369"'
   : game.id === 'finals' ? 'width="300" height="399"' : 'width="496" height="660"'
 
+function pageMetadata(game) {
+  const url = origin + (game ? path(game) : '/')
+  const title = game ? `${game.title} | SaveDrop` : 'SaveDrop — перенос настроек игр между компьютерами'
+  const description = game ? game.description
+    : 'Программа для Windows сохраняет настройки управления, прицела и графики. На другом ПК их можно загрузить из ZIP-архива или по коду.'
+  const image = game ? cover(game) : '/assets/save-1.3.2.webp'
+  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'SaveDrop', url: origin + '/' }
+  return `<title>${title}</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:site_name" content="${site.name}">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="${url}">
+  <meta property="og:type" content="${game ? 'article' : 'website'}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${origin}${image}">
+  ${game ? '' : `<script type="application/ld+json">${JSON.stringify(site)}</script>`}`
+}
+
 function directory(current) {
   return `<section class="guide-index" aria-labelledby="guide-list">
     <h2 id="guide-list">Инструкции по играм</h2>
@@ -36,7 +56,7 @@ function guideBody(game, download) {
           <a class="home-link" href="/"><span aria-hidden="true">←</span> На главную</a>
           <h1 id="headline">Как перенести настройки <span>${name}</span></h1>
           <p>${game.lead}</p>
-          <div class="actions">
+          <div class="actions" data-nosnippet>
             ${download}
             <a class="guide-jump" href="#steps">К инструкции <span aria-hidden="true">↓</span></a>
           </div>
@@ -72,7 +92,9 @@ function guideBody(game, download) {
 }
 
 export function renderPage(template, game) {
-  const html = template.replace('<!-- game-guides -->', directory(game))
+  const html = template
+    .replace('<!-- page-metadata -->', pageMetadata(game))
+    .replace('<!-- game-guides -->', directory(game))
   if (!game) {
     return html.replace('<!-- game-posters -->', games.map(item => `<figure>
       <a class="game-cover" href="${path(item)}" target="_blank" rel="noopener noreferrer"
@@ -85,16 +107,7 @@ export function renderPage(template, game) {
 
   // Reuse the landing page's navigation, release link, legal dialog and footer.
   const download = html.match(/<span class="download-slot">.*?<\/span>/)[0]
-  const url = origin + path(game)
   return html
-    .replace(/<title>.*?<\/title>/, `<title>${game.title} | SaveDrop</title>`)
-    .replace(/<meta name="description" .*?>/, `<meta name="description" content="${game.description}">`)
-    .replace(/<link rel="canonical" .*?>/, `<link rel="canonical" href="${url}">
-      <meta property="og:url" content="${url}">
-      <meta property="og:type" content="article">
-      <meta property="og:title" content="${game.title} | SaveDrop">
-      <meta property="og:description" content="${game.description}">
-      <meta property="og:image" content="${origin}${cover(game)}">`)
     .replaceAll('class="brand" href="#top"', 'class="brand" href="/"')
     .replace(/<nav id="navigation"[^>]*>[\s\S]*?<\/nav>/, `<nav id="navigation" aria-label="Разделы инструкции">
       <a href="#steps">Перенос по шагам</a>

@@ -4,9 +4,7 @@
   <meta charset="utf-8">
   <meta name="google-site-verification" content="basU86kuOfe7lZz2r2WpBHiDD-VtAB-HSI2Pzub0Ilo" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SaveDrop — как сохранить и перенести настройки игр на другой ПК</title>
-  <meta name="description" content="Перенеси настройки игр на другой ПК по коду или из ZIP. Копия пригодится на новом компьютере, в компьютерном клубе и после переустановки Windows">
-  <link rel="canonical" href="https://savedrop.ru/">
+  <!-- page-metadata -->
   <meta name="theme-color" content="#a9d8ff">
   <script>
     document.documentElement.classList.add('dynamic-sky','dynamic-models')
@@ -31,8 +29,9 @@
     document.addEventListener('auxclick', trackSaveDropLink)
   </script>
   <!-- Cloud Upload, Lucide. Условия использования знака в /lucide-license.txt -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=lime">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-lime.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/keycap.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/MedeoSans-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -66,7 +65,7 @@
         </div>
         <h1 id="headline"><span>Твои настройки</span> <span>на другом ПК</span></h1>
         <p>Сохрани <a href="#games">настройки игр</a> на&nbsp;одном&nbsp;ПК и&nbsp;загрузи&nbsp;их на&nbsp;другом по&nbsp;коду или из&nbsp;ZIP-архива</p>
-        <div class="actions">
+        <div class="actions" data-nosnippet>
           <span class="download-slot"><a href="https://github.com/SpellbourneDZ/savedrop-landing/releases/download/v1.3.2/SaveDrop.exe">Скачать для Windows</a></span>
           <span id="star"><a href="https://github.com/SpellbourneDZ/savedrop" target="_blank" rel="noopener noreferrer">Поставить звезду</a></span>
         </div>
@@ -81,7 +80,7 @@
     </div>
     <section class="games enter" id="games" aria-labelledby="games-title">
       <h2 id="games-title">Поддерживаемые <span>игры</span></h2>
-      <p class="games-lead">SaveDrop сам найдёт эти игры на твоём ПК и покажет, какие настройки можно перенести</p>
+      <p class="games-lead">SaveDrop находит установленные игры и показывает, какие настройки можно перенести</p>
       <div id="game-carousel">
         <div class="game-posters"><!-- game-posters --></div>
       </div>
@@ -136,7 +135,7 @@
   </main>
   <div class="closing">
     <!-- Horizon · GradFlow, Meer Bahadin. Условия в /gradflow-license.txt -->
-    <section class="farewell" aria-label="Скачать программу">
+    <section class="farewell" aria-label="Скачать программу" data-nosnippet>
       <div class="enter">
         <img src="/assets/keycap-clear.png" width="72" height="72" alt="" class="badge">
         <h2>Играй, как привык</h2>
