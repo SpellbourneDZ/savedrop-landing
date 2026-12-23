@@ -1,6 +1,7 @@
 import { games } from './games.js'
 
 const origin = 'https://savedrop.ru'
+const guideListTitle = 'Инструкции по играм'
 const path = game => `/guides/${game.slug}/`
 const cover = game => `/assets/games/${game.id}.webp`
 const dimensions = game => game.id === 'fortnite' ? 'width="246" height="369"'
@@ -13,6 +14,14 @@ function pageMetadata(game) {
     : 'Программа для Windows сохраняет настройки управления, прицела и графики. На другом ПК их можно загрузить из ZIP-архива или по коду.'
   const image = game ? cover(game) : '/assets/save-1.3.2.webp'
   const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'SaveDrop', url: origin + '/' }
+  const structuredData = game ? {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: guideListTitle, item: site.url + '#guide-list' },
+      { '@type': 'ListItem', position: 2, name: game.name, item: url }
+    ]
+  } : site
   return `<title>${title}</title>
   <meta name="description" content="${description}">
   <link rel="canonical" href="${url}">
@@ -23,12 +32,12 @@ function pageMetadata(game) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${origin}${image}">
-  ${game ? '' : `<script type="application/ld+json">${JSON.stringify(site)}</script>`}`
+  <script type="application/ld+json">${JSON.stringify(structuredData)}</script>`
 }
 
 function directory(current) {
   return `<section class="guide-index" aria-labelledby="guide-list">
-    <h2 id="guide-list">Инструкции по играм</h2>
+    <h2 id="guide-list">${guideListTitle}</h2>
     <ul>${games.map(game => `<li><a href="${path(game)}"${game === current ? ' aria-current="page"' : ''}>${game.name}</a></li>`).join('\n')}</ul>
   </section>`
 }
@@ -76,7 +85,7 @@ function guideBody(game, download) {
     <section class="guide-row wrap" id="files">
       <h2>Где лежат <span>настройки</span></h2>
       <div class="file-list">
-        <p>SaveDrop сам найдёт файлы ${name}. Если хочешь проверить их вручную, открой папку в проводнике Windows</p>
+        <p>Путь к папке с настройками ${name} в Windows</p>
         <pre><code>${game.folder}</code></pre>
         ${game.folderNote ? `<p class="folder-note">${game.folderNote}</p>` : ''}
         <dl>${game.files.map(([file, info]) =>
@@ -139,12 +148,16 @@ export function gamePages(typograf) {
             source: typograf.execute(renderPage(template, game))
           })
         }
-        const urls = ['/', ...games.map(path)]
+        const urls = games.map(game => {
+          const date = game.lastmod ? `<lastmod>${game.lastmod}</lastmod>` : ''
+          return `  <url><loc>${origin}${path(game)}</loc>${date}</url>`
+        })
         this.emitFile({
           type: 'asset', fileName: 'sitemap.xml',
           source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(route => `  <url><loc>${origin}${route}</loc></url>`).join('\n')}
+  <url><loc>${origin}/</loc></url>
+${urls.join('\n')}
 </urlset>`
         })
       }
